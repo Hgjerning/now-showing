@@ -15,7 +15,7 @@ def main():
     if A in s: s = s[:s.index(A)] + s[s.index(Z) + len(Z):]
     i = s.find("</header>")
     if i < 0: print("no </header> in index.html, nothing done"); return 1
-    i += len("</header>"); s = s[:i] + "\n" + BLOCK + s[i:]
+    i += len("</header>"); s = s[:i] + "\n" + BLOCK + "\n" + s[i:].lstrip("\n")   # 1 Dec 2026: no blank line added per run
     open(p, "w", encoding="utf-8").write(s)
     print(time.strftime("%H:%M:%S"), "front-page banner in place")
 
