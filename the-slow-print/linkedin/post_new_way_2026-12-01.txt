@@ -1,0 +1,23 @@
+NEW WAY (1 Dec 2026): image post, no link in the post, a question, the link in the first comment.
+Image: ..\figures\hero_minority_report_part2_teaser.png
+
+===== POST (paste as is) =====
+Last week a machine found a strong signal in US small caps: +15.4% a year before costs.
+
+Then it traded 179% of the book every month, and the bill ate most of it.
+
+The textbook fix is "trade slower". So I tested three ways to do it, signed before I computed a single number:
+→ trade halfway to the target
+→ hold until the signal clearly says exit
+→ smooth the signal
+Every trade priced with a cost model fitted on real institutional fills.
+
+My question to you: does slowing down beat the plain fast book after costs?
+
+Yes or no in the comments. The verdict, with tables, code and the pre-registration, is in the first comment.
+
+#quant #investing #machinelearning
+
+===== FIRST COMMENT (post it right after) =====
+The verdict, tables, code and pre-registration: https://hgjerning.github.io/now-showing/the-slow-print/
+Not investment advice.
