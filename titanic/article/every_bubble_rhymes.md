@@ -120,6 +120,8 @@ This replicates GSY's central finding at the stock level. After a doubling, the 
 
 Two cautions. First, the panel contains only today's listed stocks. Firms that crashed and were delisted are missing, so crash rates are understated and forward returns overstated. Second, a 40% drawdown is partly a volatility measure: the "fell" bucket crashes often too, because falling stocks are volatile stocks.
 
+*Data note, 2 December 2026.* The prices here were downloaded from Yahoo, whose terms do not allow automated downloads. I re-ran every script on licensed EODHD data, using only the stock-months the article used: the two bubble trials give the same verdicts, the crash test the same answer (z 9.7 against 9.6) and the medians in Table 6 are unchanged (+4.1% and +15.1% after 24 months). The means in Table 6 are not robust to the vendor: EODHD's adjusted prices for a handful of stocks are broken around reverse splits (one shows +33,000% in a month where Yahoo has -10%), and such outliers dominate a mean. I keep the published figures; read the medians as the safer comparison.
+
 ## 7. Relevance: the AI names today, and how broad the mania is
 
 **Table 7. The eight AI leaders, as of 2026-09**
