@@ -36,12 +36,12 @@ Programme-wide: 19 trials run, one-sided Bonferroni gate 0.0026. C31-4 clears it
 | `figures/` | `hero_groundhog_day.png` is the LinkedIn picture; fig1–fig5 in the article |
 | `results/`, `results_r/` | every number: `summary.json`, `windows_by_year.csv`, `v2_checks.json`, `v3_checks.json`, `summary_c31_4/5.json` |
 | `code/` | see below; superseded scripts in `code/_archive/` |
-| `data/` | election list and `SHA256SUMS`. Price files are not redistributed: run `code/download_data.py` |
+| `data/` | election list and `SHA256SUMS`. Price files are not redistributed: run `code/download_data.py` (EODHD, own key; Yahoo before 2 Dec 2026, see the data note in the article) |
 
 ## Rebuild
 
 ```bash
-python code/download_data.py   # Yahoo series; save Shiller's ie_data.xls by hand, then python code/v2_download.py
+python code/download_data.py   # EODHD series (EODHD_API_KEY); save Shiller's ie_data.xls by hand, then python code/v2_download.py
 python code/run_midterm.py && python code/robustness.py && python code/v2_checks.py && python code/v3_checks.py
 python code/run_c31_4.py && python code/run_c31_5.py
 python code/make_figures.py && python code/make_hero.py

@@ -43,6 +43,9 @@ Everything else here is **reported, not gated**. None of it can turn a fail into
 
 - **Prices:** S&P 500 price index (Yahoo `^GSPC`), daily closes 30 December 1927 to 11 September 2026. Before March 1957 this series is the 90-stock S&P Composite, the predecessor of the 500.
 - **Also used:** Shiller's `ie_data.xls` (monthly prices, dividends, CAPE, CPI), the NBER recession chronology, and Yahoo `^N225`, `^FTSE` and `^GDAXI` for the placebo markets.
+
+> **Data note, 2 December 2026.** The prices above were downloaded from Yahoo. Yahoo's terms do not allow automated downloads, so `code/download_data.py` now fetches the series from EODHD instead (a key of your own is needed). I re-ran the main analysis and the placebo checks on EODHD closes: the S&P 500 results are the same to five significant figures, and the placebo markets move slightly (Nikkei +0.1 pts, p 0.49; DAX −2.1 pts, p 0.62, from 1987). No verdict changes. I found no licensed source for the FTSE 100 history, so the script no longer downloads it. The numbers in this article are the published ones, on Yahoo data.
+
 - **Event day:** day 0 is the first trading day on or after election day (the NYSE was closed on election day until 1968 and in 1972–80). [+1, +90] runs from that close to the close 90 trading days later.
 - **Inference:** the permutation test shuffles the "midterm" label across 98 years, one observation per year. Because the two groups have different spreads, I also report a studentized permutation test (Chung & Romano, 2013), Welch's t and a Mann–Whitney test. CIs are bootstrap, 10,000 resamples within each group, except the C31-5 and post-2003 intervals (normal approximation, Welch standard error).
 - **Code:** `code/run_midterm.py` (trials), `robustness.py`, `v2_checks.py` and `v3_checks.py` (reported checks), `run_c31_4.py` and `run_c31_5.py` (revisited trials), `make_figures.py`.
@@ -220,7 +223,7 @@ Most of the +4.7% is ordinary seasonality, and C31-3 is close to a certain pass:
 ## 10. Reproduce
 
 ```bash
-python code/download_data.py    # Yahoo series -> data/ (hashes in data/SHA256SUMS)
+python code/download_data.py    # EODHD series -> data/ (needs EODHD_API_KEY; see the data note in section 3)
 # save Shiller's ie_data.xls by hand into data/, then:
 python code/v2_download.py      # derives data/shiller_dividends.csv
 python code/run_midterm.py      # C31-1, C31-2, reported statistics -> results/
@@ -234,7 +237,7 @@ python code/build_final.py      # article and teaser HTML
 python code/make_pdfs.py        # PDFs
 ```
 
-The price files are not in the repository (Yahoo and Shiller terms). `code/download_data.py` fetches the Yahoo series; Shiller's `ie_data.xls` is saved by hand and `code/v2_download.py` derives `shiller_dividends.csv` from it; `data/SHA256SUMS` holds the hashes of the files used here. Seeds fixed (42). Python 3.12, pandas, numpy, scipy, statsmodels, matplotlib.
+The price files are not in the repository (vendor and Shiller terms). `code/download_data.py` fetches the S&P 500, DAX and Nikkei from EODHD; Shiller's `ie_data.xls` is saved by hand and `code/v2_download.py` derives `shiller_dividends.csv` from it; `data/SHA256SUMS` holds the hashes of the files used here. Seeds fixed (42). Python 3.12, pandas, numpy, scipy, statsmodels, matplotlib.
 
 <!-- interval:joke -->
 > **Interval.** I predicted this one would fail. The market then did what it does every four years: proved me wrong.

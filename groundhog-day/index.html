@@ -48,6 +48,9 @@ img[alt="Now Showing"]{max-width:460px}
 <li><strong>Inference:</strong> the permutation test shuffles the "midterm" label across 98 years, one observation per year. Because the two groups have different spreads, I also report a studentized permutation test (Chung &amp; Romano, 2013), Welch's t and a Mann–Whitney test. CIs are bootstrap, 10,000 resamples within each group, except the C31-5 and post-2003 intervals (normal approximation, Welch standard error).</li>
 <li><strong>Code:</strong> <code>code/run_midterm.py</code> (trials), <code>robustness.py</code>, <code>v2_checks.py</code> and <code>v3_checks.py</code> (reported checks), <code>run_c31_4.py</code> and <code>run_c31_5.py</code> (revisited trials), <code>make_figures.py</code>.</li>
 </ul>
+<blockquote>
+<p><strong>Data note, 2 December 2026.</strong> The prices above were downloaded from Yahoo. Yahoo's terms do not allow automated downloads, so <code>code/download_data.py</code> now fetches the series from EODHD instead (a key of your own is needed). I re-ran the main analysis and the placebo checks on EODHD closes: the S&amp;P 500 results are the same to five significant figures, and the placebo markets move slightly (Nikkei +0.1 pts, p 0.49; DAX −2.1 pts, p 0.62, from 1987). No verdict changes. I found no licensed source for the FTSE 100 history, so the script no longer downloads it. The numbers in this article are the published ones, on Yahoo data.</p>
+</blockquote>
 <h2>4. Result: the November explanation fails</h2>
 <p><strong>Table 1. The pre-registered trials</strong></p>
 <div class="tw"><table>
@@ -696,7 +699,7 @@ img[alt="Now Showing"]{max-width:460px}
 <li>Score the March 2027 forecast and keep a running record across elections.</li>
 </ul>
 <p><em>Already taken up: No. 24, Groundhog Day sequel (C31-3, 16 March 2027).</em></p><!-- /research --><h2>10. Reproduce</h2>
-<pre><code class="language-bash">python code/download_data.py    # Yahoo series -&gt; data/ (hashes in data/SHA256SUMS)
+<pre><code class="language-bash">python code/download_data.py    # EODHD series -&gt; data/ (needs EODHD_API_KEY; see the data note in section 3)
 # save Shiller's ie_data.xls by hand into data/, then:
 python code/v2_download.py      # derives data/shiller_dividends.csv
 python code/run_midterm.py      # C31-1, C31-2, reported statistics -&gt; results/
@@ -709,7 +712,7 @@ python code/make_figures.py     # figures/
 python code/build_final.py      # article and teaser HTML
 python code/make_pdfs.py        # PDFs
 </code></pre>
-<p>The price files are not in the repository (Yahoo and Shiller terms). <code>code/download_data.py</code> fetches the Yahoo series; Shiller's <code>ie_data.xls</code> is saved by hand and <code>code/v2_download.py</code> derives <code>shiller_dividends.csv</code> from it; <code>data/SHA256SUMS</code> holds the hashes of the files used here. Seeds fixed (42). Python 3.12, pandas, numpy, scipy, statsmodels, matplotlib.</p>
+<p>The price files are not in the repository (vendor and Shiller terms). <code>code/download_data.py</code> fetches the S&amp;P 500, DAX and Nikkei from EODHD; Shiller's <code>ie_data.xls</code> is saved by hand and <code>code/v2_download.py</code> derives <code>shiller_dividends.csv</code> from it; <code>data/SHA256SUMS</code> holds the hashes of the files used here. Seeds fixed (42). Python 3.12, pandas, numpy, scipy, statsmodels, matplotlib.</p>
 <h2>References</h2>
 <ul>
 <li>Allvine, F. C. &amp; O'Neill, D. E. (1980). Stock market returns and the presidential election cycle: implications for market efficiency. <em>Financial Analysts Journal</em>, 36(5), 49–56.</li>

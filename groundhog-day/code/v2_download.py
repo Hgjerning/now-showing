@@ -4,7 +4,7 @@
 Save ie_data.xls by hand from shillerdata.com into data/ first (scripted downloads are blocked).
 The series is cut at September 2023, the vintage used for the version-2 dividend check and for C31-5.
 The September 2023 price in that vintage was a partial-month value and differs from later files; no
-window in this study uses it. Yahoo series: code/download_data.py.
+window in this study uses it. Price series: code/download_data.py.
 
     python code/v2_download.py
 """
