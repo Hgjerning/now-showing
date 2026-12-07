@@ -15,7 +15,6 @@ __pycache__/
 .cache/
 
 # Unreleased articles: delete ONE line each Monday before the post (then commit and push)
-/miracle-on-34th-street/
 /inception/
 /money-for-nothing/
 /a-beautiful-mind/
@@ -101,3 +100,6 @@ __pycache__/
 *.bak
 **/earlier_versions/
 **/_restored_*
+
+# 7 Dec 2026: pre-renumber poster copies stay local
+/*/figures/_*_before_*

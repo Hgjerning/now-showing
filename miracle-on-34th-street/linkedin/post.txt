@@ -1,0 +1,14 @@
+MIRACLE ON 34TH STREET: does Santa Claus visit Wall Street?
+
+Every December the "Santa Claus rally" comes back: the last five trading days of the year plus the first two of January. Yale Hirsch named it in his Stock Trader's Almanac in 1972.
+
+The claim: those seven sessions beat the rest of the year. I tested it only on the 54 Christmases since, each against 10,000 sets of random seven-session windows, with the test written down first. At first sight: +1.15% in seven sessions, about five times a random seven-day stretch (+0.22%).
+
+Three questions before you buy in December:
+1. Is it Santa, or just a good week for stocks?
+2. Is Santa getting tired?
+3. What happened to his siblings once they were published?
+
+Your answer to question 1 in the comments, then check it here, with tables, code and the pre-registration: hgjerning.github.io/now-showing/miracle-on-34th-street · Not investment advice.
+
+#investing #markets #statistics #christmas
