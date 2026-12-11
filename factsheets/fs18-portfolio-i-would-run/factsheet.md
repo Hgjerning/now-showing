@@ -1,5 +1,8 @@
 # FACTSHEET FS18 · The portfolio I would actually run
 
+> **Correction of 11 December 2026.** The two US fundamental books in the overlay (profit growth and debt issuance) were not restricted to the S&P 500 members of each month: they could also hold companies outside the index at that time. This is the error corrected on FS13b on 5 October 2026; FS18 was not re-run then. Re-run today on the same data, without and with members only: US profit growth book +6.9% → +1.2% a year (Sharpe 0.61 → 0.11); US debt issuance book +1.2% → +1.2%; US overlay at $50m +3.6% (t 2.67) → +2.4% (t 1.84); pooled overlay +1.62% (t 1.43) → +1.38% (t 1.23). **The verdict is unchanged (gate not passed), but the US overlay no longer clears t 2 and the profit growth book loses most of its return.** Numbers below are as published and should be read with this box: the US row of the market table (+3.4% a year, t 2.7), the US profit growth book (+6.5%) and the closing statement that fundamentals add something in the US stock by stock all rest on the uncorrected books. With members only, the stock-level evidence for US fundamentals is weak (FS13b, correction of 5 October 2026: no composite clears t 2). Method: `fs18_member_mask_check.py`, `results_usmask/fs18_member_mask_check_2026-12-11.md`; `fs18.py` applies the members-only mask from this date.
+
+
 ### Everything that survived the series, net of realistic costs, next to a plain market portfolio
 
 *Henrik Gjerning · Rude Investment Consulting · Project 10 sidebar: strategy factsheets · February 2014 – 2026*
