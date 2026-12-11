@@ -20,8 +20,11 @@
 > -0.72: **fail**, as in 2013–2026. Pre-registration, method and every result: `PREREG_US_1999_2012.md`.
 
 
-
-
+> **What changed on 3 October 2026.** The European price panels (UK, EU, SCANDI, DK) included 275 stocks priced only from EODHD, the source
+> used for members that stopped trading. They now pass the vendor-glitch filter first (fake weekend prints, one-day spikes
+> that reverse, pence/pound flips, mis-printed last prices); three series are dropped (TIFS.L, WTAN.L, SCV-B.ST).
+> Every number below is re-run. Registered verdicts are unchanged.
+> Comparison: `planning/RECHECK_2026-10-03_EODHD_CLEAN.md`.
 
 | Key facts | |
 |---|---|
@@ -33,7 +36,7 @@
 | First month | February 2014: the 12-month volatility estimate needs a year of overlay history |
 | Primary test | mean monthly overlay return pooled over US, EU, UK, Denmark and SCANDI: Newey–West t > 2 and positive in 2013–19 and 2020–26 |
 
-> **In one paragraph.** **Not passed, narrowly.** Pooled over the five markets the overlay adds **+1.8% a year (t 1.72)**, positive in both halves (+3.1% in 2014–19, +0.7% in 2020–26) but short of the pre-registered t > 2. Market by market the picture splits cleanly. In the **US, EU, UK and World** the overlay has a Sharpe ratio near 0.5–0.6, is uncorrelated with the market and lifts the portfolio's Sharpe ratio by 0.15–0.21 at $50m per book. In **Denmark and SCANDI** it adds nothing, as FS13 and FS16 predicted. At **$250m per book** the gain shrinks sharply outside the US and turns negative in the UK, Denmark and SCANDI (pooled -0.2%, t -0.2). The honest verdict: a small, cheap-to-run overlay in large, liquid markets is worth having; it is not a strategy that scales, and it is not a reason to trade the Nordics.
+> **In one paragraph.** **Not passed, narrowly.** Pooled over the five markets the overlay adds **+1.6% a year (t 1.57)**, positive in both halves (+2.8% in 2014–19, +0.6% in 2020–26) but short of the pre-registered t > 2. Market by market the picture splits cleanly. In the **US, EU, UK and World** the overlay has a Sharpe ratio near 0.5–0.6, is uncorrelated with the market and lifts the portfolio's Sharpe ratio by 0.15–0.21 at $50m per book. In **Denmark and SCANDI** it adds nothing, as FS13 and FS16 predicted. At **$250m per book** the gain shrinks sharply outside the US and turns negative in the UK, Denmark and SCANDI (pooled -0.4%, t -0.4). The honest verdict: a small, cheap-to-run overlay in large, liquid markets is worth having; it is not a strategy that scales, and it is not a reason to trade the Nordics.
 
 ![Market vs market + overlay](../figures/fs18_portfolio.png)
 
@@ -42,11 +45,11 @@
 | Market | Books | Overlay return (t) | Overlay Sharpe | Correlation with market | Market Sharpe | Market + overlay Sharpe | Gain at $50m | Gain at $250m |
 |---|---|---|---|---|---|---|---|---|
 | US | low beta, 12-1 momentum, profit growth, debt issuance | +3.4% (t +2.7) | 0.61 | -0.13 | 0.87 | 1.08 | +0.21 | +0.19 |
-| EU | low beta, 12-1 momentum | +4.4% (t +2.6) | 0.71 | -0.07 | 0.61 | 0.87 | +0.26 | +0.08 |
-| UK | low beta, 12-1 momentum | +0.1% (t +0.0) | 0.01 | -0.03 | 0.49 | 0.46 | -0.03 | -0.32 |
+| EU | low beta, 12-1 momentum | +4.1% (t +2.3) | 0.65 | -0.09 | 0.61 | 0.85 | +0.24 | +0.07 |
+| UK | low beta, 12-1 momentum | -0.5% (t -0.3) | -0.08 | +0.03 | 0.50 | 0.42 | -0.08 | -0.36 |
 | Denmark | low beta, 12-1 momentum | +0.6% (t +0.4) | 0.11 | +0.00 | 0.46 | 0.47 | +0.01 | -0.10 |
-| SCANDI | low beta, 12-1 momentum | +0.6% (t +0.3) | 0.10 | +0.01 | 0.69 | 0.67 | -0.02 | -0.10 |
-| World | low beta, 12-1 momentum | +2.6% (t +1.7) | 0.44 | +0.03 | 0.58 | 0.69 | +0.11 | -0.01 |
+| SCANDI | low beta, 12-1 momentum | +0.4% (t +0.3) | 0.08 | +0.03 | 0.68 | 0.65 | -0.03 | -0.11 |
+| World | low beta, 12-1 momentum | +2.5% (t +1.7) | 0.42 | +0.04 | 0.58 | 0.69 | +0.10 | -0.02 |
 
 
 *Sharpe ratios of excess returns over the US T-bill rate (French data); market in USD for World, local currency elsewhere; overlay returns are self-financing and net of every cost in the model. Gain = Sharpe of market + overlay minus Sharpe of the market alone.*
@@ -56,10 +59,10 @@
 | Market | Market max drawdown | Market + overlay max drawdown | Overlay max drawdown | Average overlay scale |
 |---|---|---|---|---|
 | US | -24% | -21% | -8% | 0.72 |
-| EU | -25% | -29% | -12% | 0.48 |
-| UK | -28% | -33% | -22% | 0.45 |
+| EU | -25% | -30% | -13% | 0.49 |
+| UK | -28% | -33% | -23% | 0.44 |
 | Denmark | -40% | -41% | -24% | 0.52 |
-| SCANDI | -26% | -28% | -20% | 0.64 |
+| SCANDI | -26% | -28% | -20% | 0.63 |
 | World | -28% | -30% | -10% | 0.50 |
 
 
@@ -73,16 +76,16 @@ The overlay reduces the worst drawdown only in the US (by about 3 points); elsew
 | US | 12-1 momentum | +1.5% | 0.10 | 28% | 0.24 |
 | US | profit growth | +6.5% | 0.59 | 28% | 0.28 |
 | US | debt issuance | +1.2% | 0.15 | 14% | 0.36 |
-| EU | low beta | +7.0% | 0.36 | 17% | 0.37 |
-| EU | 12-1 momentum | +4.4% | 0.31 | 28% | 0.63 |
+| EU | low beta | +5.4% | 0.28 | 17% | 0.37 |
+| EU | 12-1 momentum | +3.8% | 0.27 | 28% | 0.63 |
 | UK | low beta | +0.1% | 0.00 | 21% | 0.40 |
-| UK | 12-1 momentum | -3.7% | -0.23 | 28% | 0.60 |
+| UK | 12-1 momentum | -6.0% | -0.36 | 28% | 0.60 |
 | Denmark | low beta | +2.1% | 0.14 | 13% | 0.48 |
 | Denmark | 12-1 momentum | -0.2% | -0.01 | 27% | 0.52 |
 | SCANDI | low beta | +1.3% | 0.09 | 11% | 0.52 |
-| SCANDI | 12-1 momentum | -0.6% | -0.05 | 24% | 0.48 |
-| World | low beta | +3.9% | 0.18 | 18% | 0.32 |
-| World | 12-1 momentum | +3.7% | 0.30 | 27% | 0.68 |
+| SCANDI | 12-1 momentum | -0.3% | -0.02 | 24% | 0.48 |
+| World | low beta | +3.6% | 0.17 | 18% | 0.32 |
+| World | 12-1 momentum | +3.5% | 0.28 | 27% | 0.68 |
 
 
 ## 4. What the whole series leaves standing
@@ -103,7 +106,7 @@ The overlay reduces the worst drawdown only in the US (by about 3 points); elsew
 - Cost model parameters (spread law, Y = 0.7) are literature values, not calibrated to our own fills.
 - The overlay is scaled on its own trailing volatility; a sharp volatility regime change can leave it over- or under-sized for months.
 - Market portfolios are our point-in-time universes, not investable indices; no fees are charged on the market leg.
-- FS18 adds 14 trials to the ledger (now 682).
+- FS18 adds 14 trials to the ledger (now 825).
 
 ## 6. References
 

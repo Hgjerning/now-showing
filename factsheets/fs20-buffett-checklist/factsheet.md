@@ -20,8 +20,11 @@
 > every period. Pre-registration, method and every result: `PREREG_US_1999_2012.md`.
 
 
-
-
+> **What changed on 3 October 2026.** The European price panels (UK, EU, SCANDI, DK) included 275 stocks priced only from EODHD, the source
+> used for members that stopped trading. They now pass the vendor-glitch filter first (fake weekend prints, one-day spikes
+> that reverse, pence/pound flips, mis-printed last prices); three series are dropped (TIFS.L, WTAN.L, SCV-B.ST).
+> Every number below is re-run. Registered verdicts are unchanged.
+> Comparison: `planning/RECHECK_2026-10-03_EODHD_CLEAN.md`.
 
 | Key facts | |
 |---|---|
@@ -33,7 +36,7 @@
 | Costs | FS16 model at $10m: liquidity-dependent half-spread + square-root impact (Y = 0.7) on every trade |
 | Primary test | CAPM alpha vs the size-weighted S&P 500 members, Newey–West t > 2, and positive alpha in both 2013–19 and 2020–26 |
 
-> **In one paragraph.** **Not passed.** The 12-stock checklist portfolio compounded **11.7% a year** net of costs against **15.0%** for the size-weighted market and 12.5% for the equal-weight universe. Its CAPM alpha is **-0.6% a year (t -0.24)**, negative in both halves (-0.4% in 2013–19, -2.9% in 2020–26). **None of the 12 pre-registered variants passes; all but one have a negative alpha.** The portfolio is not bad: it earns roughly the market's return with a beta below one and held up better in 2022 (−7% vs −19%). But once the market is accounted for, the checklist adds nothing, and against the six JKP themes it is a **value tilt** (loading +0.76, t 3.9) with no alpha left (-1.3%, t -0.55). The lesson is the one the factor literature keeps teaching: a sensible checklist of good-company traits describes known factors, and in 2013–26 value was the wrong factor to own.
+> **In one paragraph.** **Not passed.** The 12-stock checklist portfolio compounded **11.6% a year** net of costs against **15.0%** for the size-weighted market and 12.5% for the equal-weight universe. Its CAPM alpha is **-0.6% a year (t -0.26)**, negative in both halves (-0.4% in 2013–19, -2.9% in 2020–26). **None of the 12 pre-registered variants passes; all but one have a negative alpha.** The portfolio is not bad: it earns roughly the market's return with a beta below one and held up better in 2022 (−7% vs −19%). But once the market is accounted for, the checklist adds nothing, and against the six JKP themes it is a **value tilt** (loading +0.76, t 3.9) with no alpha left (-1.3%, t -0.57). The lesson is the one the factor literature keeps teaching: a sensible checklist of good-company traits describes known factors, and in 2013–26 value was the wrong factor to own.
 
 ![FS20](../figures/fs20_checklist.png)
 
@@ -41,39 +44,39 @@
 
 | Portfolio | CAGR | Volatility | Sharpe (excess of T-bills) [95% CI] | Max drawdown |
 |---|---|---|---|---|
-| Checklist, 12 stocks (net) | 11.7% | 16.6% | 0.64 [0.25, 1.07] | -22% |
-| US market, size-weighted | 15.0% | 14.2% | 0.93 | -24% |
+| Checklist, 12 stocks (net) | 11.6% | 16.5% | 0.64 [0.27, 1.05] | -23% |
+| US market, size-weighted | 15.0% | 14.1% | 0.93 | -24% |
 | Equal-weight S&P 500 members | 12.5% | 15.5% | 0.72 | -28% |
 
 
-*Monthly returns, Jan 2013 – Sep 2026 (165 months). Sharpe confidence interval from a stationary block bootstrap (mean block 6 months, 5,000 draws). Trading costs average 0.17% a year; turnover is 75% of the book per annual review.*
+*Monthly returns, Jan 2013 – Sep 2026 (166 months). Sharpe confidence interval from a stationary block bootstrap (mean block 6 months, 5,000 draws). Trading costs average 0.17% a year; turnover is 75% of the book per annual review.*
 
 ## 2. Statistical verdict
 
 | Test | Result | Bar | Verdict |
 |---|---|---|---|
-| CAPM alpha, full sample | -0.6% / yr, t -0.24, beta 0.84 | t > 2 | fail |
+| CAPM alpha, full sample | -0.6% / yr, t -0.26, beta 0.85 | t > 2 | fail |
 | Alpha 2013–19 | -0.4% (t -0.13), beta 1.10 | > 0 | fail |
-| Alpha 2020–26 | -2.9% (t -0.92), beta 0.73 | > 0 | fail |
-| Return minus market (not beta-adjusted) | -2.6% / yr, t -1.14 | reported | — |
-| Probabilistic Sharpe ratio > 0 | 0.989 | reported | — |
+| Alpha 2020–26 | -2.9% (t -0.95), beta 0.73 | > 0 | fail |
+| Return minus market (not beta-adjusted) | -2.6% / yr, t -1.16 | reported | — |
+| Probabilistic Sharpe ratio > 0 | 0.988 | reported | — |
 
 ## 3. All 12 pre-registered variants
 
 | Variant | CAPM alpha / yr | t | Beta | Alpha 2013–19 | Alpha 2020–26 | CAGR | Sharpe | Cost / yr | Turnover per review | Passes |
 |---|---|---|---|---|---|---|---|---|---|---|
-| **12 stocks · annual · FCF yield** (primary) | -0.6% | -0.24 | 0.84 | -0.4% | -2.9% | 11.7% | 0.64 | 0.17% | 75% | no |
-| 25 stocks · annual · FCF yield | -1.1% | -0.53 | 0.93 | -1.6% | -2.1% | 12.5% | 0.72 | 0.12% | 70% | no |
-| 50 stocks · annual · FCF yield | -0.8% | -0.56 | 0.96 | -0.1% | -2.1% | 13.4% | 0.80 | 0.08% | 57% | no |
-| 12 stocks · quarterly · FCF yield | -0.4% | -0.14 | 0.90 | -0.4% | -2.2% | 12.5% | 0.66 | 0.33% | 37% | no |
-| 25 stocks · quarterly · FCF yield | -2.1% | -1.04 | 0.96 | -2.8% | -3.0% | 11.7% | 0.65 | 0.23% | 33% | no |
-| 50 stocks · quarterly · FCF yield | -2.3% | -1.82 | 0.99 | -1.6% | -3.7% | 12.0% | 0.70 | 0.15% | 27% | no |
-| 12 stocks · annual · earnings yield | -2.5% | -1.10 | 0.99 | -2.5% | -3.2% | 11.5% | 0.59 | 0.17% | 78% | no |
-| 25 stocks · annual · earnings yield | -3.6% | -2.03 | 1.00 | -2.1% | -6.1% | 10.5% | 0.58 | 0.12% | 73% | no |
-| 50 stocks · annual · earnings yield | -1.7% | -1.62 | 0.99 | -1.5% | -2.5% | 12.7% | 0.74 | 0.08% | 61% | no |
-| 12 stocks · quarterly · earnings yield | -0.7% | -0.29 | 1.02 | +0.3% | -2.8% | 13.6% | 0.67 | 0.36% | 41% | no |
-| 25 stocks · quarterly · earnings yield | -3.7% | -1.97 | 1.01 | -2.9% | -5.7% | 10.6% | 0.57 | 0.24% | 35% | no |
-| 50 stocks · quarterly · earnings yield | -2.5% | -2.06 | 1.00 | -2.9% | -2.7% | 11.9% | 0.69 | 0.15% | 28% | no |
+| **12 stocks · annual · FCF yield** (primary) | -0.6% | -0.26 | 0.85 | -0.4% | -2.9% | 11.6% | 0.64 | 0.17% | 75% | no |
+| 25 stocks · annual · FCF yield | -1.2% | -0.56 | 0.93 | -1.6% | -2.2% | 12.4% | 0.71 | 0.12% | 70% | no |
+| 50 stocks · annual · FCF yield | -0.8% | -0.59 | 0.96 | -0.1% | -2.1% | 13.4% | 0.80 | 0.08% | 57% | no |
+| 12 stocks · quarterly · FCF yield | -0.4% | -0.15 | 0.90 | -0.4% | -2.2% | 12.5% | 0.66 | 0.33% | 37% | no |
+| 25 stocks · quarterly · FCF yield | -2.1% | -1.05 | 0.96 | -2.8% | -3.0% | 11.7% | 0.65 | 0.23% | 33% | no |
+| 50 stocks · quarterly · FCF yield | -2.3% | -1.83 | 0.99 | -1.6% | -3.7% | 12.0% | 0.70 | 0.15% | 27% | no |
+| 12 stocks · annual · earnings yield | -2.5% | -1.11 | 1.00 | -2.5% | -3.2% | 11.4% | 0.59 | 0.17% | 78% | no |
+| 25 stocks · annual · earnings yield | -3.7% | -2.09 | 1.00 | -2.1% | -6.2% | 10.4% | 0.57 | 0.12% | 73% | no |
+| 50 stocks · annual · earnings yield | -1.7% | -1.66 | 0.99 | -1.5% | -2.5% | 12.7% | 0.74 | 0.08% | 61% | no |
+| 12 stocks · quarterly · earnings yield | -0.8% | -0.31 | 1.02 | +0.3% | -2.8% | 13.5% | 0.67 | 0.35% | 40% | no |
+| 25 stocks · quarterly · earnings yield | -3.6% | -1.97 | 1.01 | -2.9% | -5.6% | 10.6% | 0.57 | 0.24% | 35% | no |
+| 50 stocks · quarterly · earnings yield | -2.5% | -2.07 | 1.00 | -2.9% | -2.7% | 11.9% | 0.69 | 0.15% | 28% | no |
 
 
 *Every variant was fixed in the pre-registration and every one enters the trial ledger. No variant is chosen after the fact. Bigger books (25 or 50 stocks) look more like the market and have alphas closer to zero; quarterly reviews and earnings-yield ranking do slightly worse.*
@@ -90,12 +93,12 @@
 | 2018 | -10.3% | -4.4% | -7.7% | -5.9% |
 | 2019 | +27.9% | +31.3% | +30.2% | -3.5% |
 | 2020 | +12.2% | +18.8% | +11.8% | -6.6% |
-| 2021 | +24.3% | +28.3% | +29.8% | -4.0% |
-| 2022 | -11.1% | -18.2% | -11.3% | +7.1% |
-| 2023 | +3.5% | +26.5% | +14.4% | -23.1% |
-| 2024 | +12.0% | +25.6% | +12.6% | -13.6% |
+| 2021 | +24.2% | +28.2% | +29.8% | -4.0% |
+| 2022 | -11.6% | -18.2% | -11.3% | +6.6% |
+| 2023 | +3.5% | +26.6% | +14.5% | -23.1% |
+| 2024 | +12.0% | +25.4% | +12.5% | -13.5% |
 | 2025 | +12.4% | +17.9% | +11.4% | -5.4% |
-| 2026 | +4.2% | +12.1% | +9.1% | -7.9% |
+| 2026 | +5.0% | +13.1% | +9.8% | -8.1% |
 
 
 *2026 is January to 25 September.*
@@ -110,14 +113,14 @@ Regression of monthly excess returns on the market and six JKP US themes (equal-
 |---|---|---|---|
 | MKT | +0.95 | +11.5 | +0.98 |
 | Value | +0.76 | +3.9 | +0.33 |
-| Profitability | -0.69 | -2.2 | -0.12 |
+| Profitability | -0.68 | -2.2 | -0.12 |
 | Quality | +0.76 | +2.4 | -0.35 |
 | Investment | -0.39 | -1.5 | -0.32 |
 | Momentum | +0.01 | +0.1 | +0.02 |
 | Low risk | +0.02 | +0.2 | +0.03 |
 
 
-*Alpha after the six themes: **-1.3% a year (t -0.55)**, R² 0.69. Themes: Value (book, earnings, cash-flow and sales yields), Profitability, Quality (QMJ, O-score, Z-score), Investment (low asset and capex growth), Momentum, Low risk.*
+*Alpha after the six themes: **-1.3% a year (t -0.57)**, R² 0.69. Themes: Value (book, earnings, cash-flow and sales yields), Profitability, Quality (QMJ, O-score, Z-score), Investment (low asset and capex growth), Momentum, Low risk.*
 
 The strongest loading is **value**. Profitability and investment load *negatively* once value and the market are in the model: among stocks that are already cheap on free cash flow, the checklist ends up holding firms whose broader profitability and investment profile looks worse than the JKP long legs. The quality screens (ROE, growth, low debt) do their job as filters, but the free-cash-flow-yield ranking decides what is bought, and that makes it a value portfolio.
 

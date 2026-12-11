@@ -12,6 +12,12 @@
 > Registered verdicts are unchanged; where a corrected number crosses a gate, the text says so.
 > Comparison and method: `FACTSHEETS_RERUN_2026-10-02.md`.
 
+> **What changed on 3 October 2026.** The European price panels (UK, EU, SCANDI, DK) included 275 stocks priced only from EODHD, the source
+> used for members that stopped trading. They now pass the vendor-glitch filter first (fake weekend prints, one-day spikes
+> that reverse, pence/pound flips, mis-printed last prices); three series are dropped (TIFS.L, WTAN.L, SCV-B.ST).
+> Every number below is re-run. Registered verdicts are unchanged.
+> Comparison: `planning/RECHECK_2026-10-03_EODHD_CLEAN.md`.
+
 <div class="kf" markdown="0">
 <div><b>Strategy</b>Random stock picks, equal weight, rebalanced yearly</div>
 <div><b>Origin</b>Malkiel (1973), <i>A Random Walk Down Wall Street</i></div>
@@ -23,18 +29,18 @@
 <div><b>Status</b>Descriptive factsheet, not a registered trial</div>
 </div>
 
-> **The claim.** Burton Malkiel (1973): a blindfolded monkey throwing darts at the stock pages could pick a portfolio that does as well as the experts. Arnott, Hsu, Kalesnik & Tindall (2013) found that random, and even 'upside-down', portfolios beat the cap-weighted US index over 1964–2012. **What we find:** the share of 10,000 monkeys that beat the index ranged from 3% to 83% across the six markets: US 3%, EU 57%, UK 76%, DK 83%, SCANDI 77%, World 48%. Measured by Sharpe ratio, the same or fewer monkeys win (US 0%, EU 44%, UK 59%, DK 86%, SCANDI 58%, World 30% beat the index's Sharpe). **What decides it (§10):** whether small beats big that year. The yearly share of winning monkeys moves with the gap between the equal-weight universe and the index (correlation 0.65 to 0.94). The average monkey *is* the equal-weight universe; the typical (median) monkey lags it by the cost of holding only 30 names. **Classification (§11):** a benchmark lesson, not a strategy: a random portfolio is an equal-weight portfolio, and equal weight is a size tilt.
+> **The claim.** Burton Malkiel (1973): a blindfolded monkey throwing darts at the stock pages could pick a portfolio that does as well as the experts. Arnott, Hsu, Kalesnik & Tindall (2013) found that random, and even 'upside-down', portfolios beat the cap-weighted US index over 1964–2012. **What we find:** the share of 10,000 monkeys that beat the index ranged from 3% to 83% across the six markets: US 3%, EU 54%, UK 67%, DK 83%, SCANDI 76%, World 43%. Measured by Sharpe ratio, the same or fewer monkeys win (US 0%, EU 42%, UK 48%, DK 86%, SCANDI 57%, World 25% beat the index's Sharpe). **What decides it (§10):** whether small beats big that year. The yearly share of winning monkeys moves with the gap between the equal-weight universe and the index (correlation 0.64 to 0.94). The average monkey *is* the equal-weight universe; the typical (median) monkey lags it by the cost of holding only 30 names. **Classification (§11):** a benchmark lesson, not a strategy: a random portfolio is an equal-weight portfolio, and equal weight is a size tilt.
 
 ## 1. Headline performance
 
 | Universe | Stocks per monkey | Median monkey CAGR | 5th–95th percentile | Average monkey CAGR | Index CAGR | EW universe CAGR | Monkeys beating the index (return) | Beating on Sharpe | Median Sharpe monkey / index | Max DD median monkey / index |
 |---|---|---|---|---|---|---|---|---|---|---|
 | US | 30 | +12.1% | +9.8% to +14.4% | +12.2% | +14.9% | +13.0% | 3% | 0% | 0.81 / 1.05 | -27% / -24% |
-| EU | 30 | +10.4% | +8.0% to +13.0% | +10.6% | +10.2% | +11.0% | 57% | 44% | 0.76 / 0.77 | -27% / -25% |
-| UK | 30 | +8.9% | +6.3% to +11.8% | +9.1% | +7.8% | +9.4% | 76% | 59% | 0.67 / 0.65 | -31% / -28% |
+| EU | 30 | +10.3% | +7.9% to +12.9% | +10.5% | +10.2% | +10.8% | 54% | 42% | 0.75 / 0.77 | -27% / -25% |
+| UK | 30 | +8.6% | +6.1% to +11.1% | +8.7% | +7.9% | +9.2% | 67% | 48% | 0.65 / 0.66 | -30% / -28% |
 | DK | 10 | +12.2% | +8.8% to +15.7% | +12.4% | +10.2% | +12.6% | 83% | 86% | 0.81 / 0.68 | -32% / -40% |
-| SCANDI | 20 | +12.0% | +9.7% to +14.6% | +12.2% | +11.0% | +13.0% | 77% | 58% | 0.86 / 0.84 | -27% / -26% |
-| World | 30 | +10.2% | +7.7% to +13.0% | +10.4% | +10.3% | +12.3% | 48% | 30% | 0.69 / 0.74 | -31% / -28% |
+| SCANDI | 20 | +12.0% | +9.7% to +14.5% | +12.1% | +11.0% | +12.9% | 76% | 57% | 0.86 / 0.84 | -28% / -26% |
+| World | 30 | +10.2% | +7.7% to +12.8% | +10.3% | +10.4% | +12.2% | 43% | 25% | 0.69 / 0.75 | -31% / -28% |
 
 *Index = size-weighted universe: market-cap weights in the US (Sharadar), traded-value weights elsewhere (a proxy; no shares outstanding outside the US). 10 bp in and out each January.*
 
@@ -80,26 +86,26 @@ Equal weight at formation, buy and hold for the calendar year; a name that stops
 
 | Year | US | EU | UK | DK | SCANDI | World |
 |---|---|---|---|---|---|---|
-| 2013 | 71% (+2%) | 86% (+5%) | 97% (+10%) | 51% (+7%) | 92% (+8%) | 91% (+10%) |
-| 2014 | 50% (+1%) | 11% (-6%) | 95% (+7%) | 14% (-2%) | 19% (+0%) | 81% (+6%) |
-| 2015 | 22% (-4%) | 44% (-0%) | 100% (+14%) | 11% (-13%) | 51% (-0%) | 67% (+2%) |
-| 2016 | 65% (+4%) | 48% (-3%) | 43% (-4%) | 96% (+9%) | 90% (-1%) | 54% (+1%) |
-| 2017 | 23% (-4%) | 63% (+1%) | 92% (+10%) | 77% (+4%) | 78% (+3%) | 57% (+3%) |
-| 2018 | 24% (-3%) | 47% (-0%) | 50% (+2%) | 84% (+4%) | 61% (+1%) | 51% (+1%) |
-| 2019 | 26% (-1%) | 18% (-4%) | 73% (+5%) | 13% (-7%) | 50% (+1%) | 47% (+2%) |
-| 2020 | 3% (-5%) | 18% (-2%) | 78% (+9%) | 48% (-2%) | 50% (+2%) | 23% (+2%) |
-| 2021 | 50% (+2%) | 41% (+1%) | 39% (-0%) | 54% (-0%) | 24% (-0%) | 59% (+6%) |
-| 2022 | 94% (+7%) | 71% (+5%) | 0% (-16%) | 6% (-8%) | 23% (-2%) | 46% (+0%) |
-| 2023 | 2% (-13%) | 42% (+1%) | 54% (-0%) | 19% (-4%) | 9% (-2%) | 20% (-3%) |
-| 2024 | 1% (-12%) | 68% (+3%) | 19% (-3%) | 95% (+7%) | 70% (-0%) | 27% (-2%) |
-| 2025 | 15% (-6%) | 92% (+10%) | 13% (-10%) | 100% (+26%) | 97% (+14%) | 27% (-5%) |
-| 2026 | 55% (+3%) | 29% (+1%) | 30% (-0%) | 69% (+5%) | 26% (+2%) | 39% (+1%) |
+| 2013 | 71% (+2%) | 83% (+4%) | 97% (+9%) | 51% (+7%) | 92% (+9%) | 90% (+10%) |
+| 2014 | 50% (+1%) | 11% (-6%) | 91% (+6%) | 14% (-2%) | 15% (-0%) | 78% (+5%) |
+| 2015 | 22% (-4%) | 41% (-1%) | 100% (+14%) | 11% (-13%) | 56% (+1%) | 64% (+2%) |
+| 2016 | 65% (+4%) | 48% (-4%) | 43% (-3%) | 96% (+9%) | 88% (-1%) | 54% (+1%) |
+| 2017 | 23% (-4%) | 60% (+1%) | 90% (+7%) | 77% (+4%) | 74% (+3%) | 55% (+2%) |
+| 2018 | 24% (-3%) | 46% (-0%) | 50% (+2%) | 84% (+4%) | 64% (+1%) | 51% (+1%) |
+| 2019 | 26% (-1%) | 16% (-4%) | 71% (+5%) | 13% (-7%) | 46% (+1%) | 45% (+2%) |
+| 2020 | 3% (-5%) | 16% (-2%) | 77% (+9%) | 48% (-2%) | 51% (+2%) | 21% (+2%) |
+| 2021 | 50% (+2%) | 44% (+2%) | 39% (-0%) | 54% (-0%) | 23% (-0%) | 59% (+6%) |
+| 2022 | 94% (+7%) | 71% (+5%) | 0% (-16%) | 6% (-8%) | 22% (-2%) | 46% (+1%) |
+| 2023 | 2% (-13%) | 41% (+0%) | 54% (-0%) | 19% (-4%) | 9% (-2%) | 21% (-3%) |
+| 2024 | 1% (-12%) | 67% (+2%) | 20% (-3%) | 95% (+7%) | 70% (-0%) | 26% (-2%) |
+| 2025 | 15% (-6%) | 91% (+10%) | 12% (-10%) | 100% (+26%) | 97% (+14%) | 28% (-4%) |
+| 2026 | 55% (+3%) | 32% (+1%) | 30% (-0%) | 69% (+5%) | 27% (+2%) | 40% (+1%) |
 
 ![Years](../figures/fs05_years.png)
 
 ## 7. Trading record
 
-Each monkey trades once a year. The average of all monkeys equals the equal-weight universe held from January (differences come from mid-year index changes and costs). The median monkey lags the average (US -0.1%, EU -0.2%, UK -0.2%, DK -0.2%, SCANDI -0.1%, World -0.2% a year) because a concentrated portfolio compounds below its average return: the more volatile the stocks, the larger the gap.
+Each monkey trades once a year. The average of all monkeys equals the equal-weight universe held from January (differences come from mid-year index changes and costs). The median monkey lags the average (US -0.1%, EU -0.2%, UK -0.1%, DK -0.2%, SCANDI -0.1%, World -0.1% a year) because a concentrated portfolio compounds below its average return: the more volatile the stocks, the larger the gap.
 
 ## 8. Risk and attribution
 
@@ -108,11 +114,11 @@ Median monkey minus index, regressed on the equal-weight universe minus index (m
 | Universe | Slope on EW − index | Alpha / yr | t | Correlation of EW − index with the small-minus-big size sort |
 |---|---|---|---|---|
 | US | 0.93 | -1.0% | -3.01 | +0.79 |
-| EU | 0.82 | -0.7% | -1.59 | +0.66 |
-| UK | 0.88 | -0.6% | -1.45 | +0.80 |
+| EU | 0.81 | -0.6% | -1.26 | +0.66 |
+| UK | 0.88 | -0.7% | -1.66 | +0.78 |
 | DK | 0.99 | -0.5% | -0.88 | +0.58 |
-| SCANDI | 0.77 | -0.6% | -0.71 | +0.58 |
-| World | 0.71 | -1.6% | -3.73 | +0.68 |
+| SCANDI | 0.77 | -0.6% | -0.70 | +0.57 |
+| World | 0.71 | -1.6% | -3.84 | +0.70 |
 
 The slope near 1 says the monkey is the equal-weight universe; what is left (the alpha) is mostly the concentration drag from holding few names.
 
@@ -139,7 +145,7 @@ Nothing goes wrong: the monkey does exactly what equal weighting does. It wins w
 
 ## 12. 360° view
 
-The monkey's neighbourhood is the equal-weight universe (identical in expectation) and the size sort: the equal-weight-minus-index spread correlates US +0.79, EU +0.66, UK +0.80, DK +0.58, SCANDI +0.58, World +0.68 with the small-minus-big size sort of the signal library. Everything the monkey "knows" is size.
+The monkey's neighbourhood is the equal-weight universe (identical in expectation) and the size sort: the equal-weight-minus-index spread correlates US +0.79, EU +0.66, UK +0.78, DK +0.58, SCANDI +0.57, World +0.70 with the small-minus-big size sort of the signal library. Everything the monkey "knows" is size.
 
 ## 13. Caveats
 

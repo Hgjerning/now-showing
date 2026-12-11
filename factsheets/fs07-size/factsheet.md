@@ -17,6 +17,13 @@
 > 2013–2026 effect to test. Long-only alpha vs the equal-weight universe: +1.3% a year, t +0.39 (2013–2026: -2.66),
 > reversed. Registered verdicts are unchanged. Pre-registration, method and every result: `PREREG_US_1999_2012.md`.
 
+
+> **What changed on 3 October 2026.** The European price panels (UK, EU, SCANDI, DK) included 275 stocks priced only from EODHD, the source
+> used for members that stopped trading. They now pass the vendor-glitch filter first (fake weekend prints, one-day spikes
+> that reverse, pence/pound flips, mis-printed last prices); three series are dropped (TIFS.L, WTAN.L, SCV-B.ST).
+> Every number below is re-run. Registered verdicts are unchanged. **UK long-only alpha t 3.88 (was 4.07): still past this factsheet's gate, no longer past the programme-wide Bonferroni bar.**
+> Comparison: `planning/RECHECK_2026-10-03_EODHD_CLEAN.md`.
+
 <div class="kf" markdown="0">
 <div><b>Strategy</b>Size premium (Fama-French SMB)</div>
 <div><b>Origin</b>Banz (1981)</div>
@@ -28,22 +35,22 @@
 <div><b>Status</b>Registered gate |t| &gt; 2.87 over 12 cells; every cell in the programme trial ledger</div>
 </div>
 
-> **The claim.** Small companies earn higher returns than large ones. Banz (1981) found it in US stocks 1936–1975; it became Fama & French's SMB factor, but has been weak since the early 1980s unless junk stocks are controlled for (Asness et al. 2018). **What we find, 2013–2026, point-in-time universes, after costs:** the long/short earned -4.3% to +4.3% a year and was positive in 1 of the six; no universe passes the 2.87 gate. The long-only book (smallest names in the universe) had a higher Sharpe than the equal-weight universe in 1 of the six (UK), with alphas of -6.2% to +6.4%, passing the gate in UK. **What goes wrong (§9):** the main drags are a weaker second half (2020–26). None of the pre-declared fixes passes the gate in both windows. **Classification (appendix C):** Size; its returns sit closest to the low risk cluster of the signal library. **360° view (appendix D):** nearest neighbours Momentum 12-1, Near 52-week high; after those neighbours and the market, nothing is left (alpha |t| < 2 everywhere): the signal is redundant.
+> **The claim.** Small companies earn higher returns than large ones. Banz (1981) found it in US stocks 1936–1975; it became Fama & French's SMB factor, but has been weak since the early 1980s unless junk stocks are controlled for (Asness et al. 2018). **What we find, 2013–2026, point-in-time universes, after costs:** the long/short earned -5.7% to +3.6% a year and was positive in 2 of the six; no universe passes the 2.87 gate. The long-only book (smallest names in the universe) had a higher Sharpe than the equal-weight universe in 1 of the six (UK), with alphas of -6.2% to +6.1%, passing the gate in UK. **What goes wrong (§9):** the main drags are a weaker second half (2020–26). None of the pre-declared fixes passes the gate in both windows. **Classification (appendix C):** Size; its returns sit closest to the momentum cluster of the signal library. **360° view (appendix D):** nearest neighbours Near 52-week high, Momentum 12-1; after those neighbours and the market, nothing is left (alpha |t| < 2 everywhere): the signal is redundant.
 
 *Layout revised 2 October 2026 (verdict and scorecard, Sharpe anatomy, fit with the other strategies; detail moved to the appendix). No number changed.*
 
 ## 1. Verdict and scorecard
 
-> **Verdict.** Of the 12 registered cells (two books × six universes), **1 pass** the |t| > 2.87 gate (long-only UK). Programme-wide (772 trials, |t| > 3.99): long-only alpha vs EW, UK t +4.07. US 1999–2012, a period the factsheet was not built on: L/S t +1.88, long-only alpha t +0.39.
+> **Verdict.** Of the 12 registered cells (two books × six universes), **1 pass** the |t| > 2.87 gate (long-only UK). Programme-wide (825 trials, |t| > 4.01): nothing survives. US 1999–2012, a period the factsheet was not built on: L/S t +1.88, long-only alpha t +0.39.
 
 | Universe | L/S t | L/S Sharpe | Long-only alpha t | Long-only Sharpe vs equal-weight | Long-only max DD |
 |---|---|---|---|---|---|
 | US | -0.55 | -0.13 | -2.66 | 0.53 vs 0.85 | -45% |
-| EU | -1.19 | -0.37 | -1.61 | 0.41 vs 0.74 | -29% |
-| UK | +1.52 | 0.43 | +4.07 ✔ | 1.06 vs 0.67 | -25% |
+| EU | -1.62 | -0.49 | -2.03 | 0.34 vs 0.74 | -33% |
+| UK | +1.34 | 0.36 | +3.88 ✔ | 1.04 vs 0.67 | -25% |
 | DK | -0.23 | -0.06 | -0.23 | 0.71 vs 0.83 | -38% |
-| SCANDI | -0.02 | -0.01 | -0.91 | 0.71 vs 0.89 | -29% |
-| World | -0.38 | -0.10 | -1.31 | 0.58 vs 0.71 | -37% |
+| SCANDI | +0.04 | 0.01 | -0.66 | 0.73 vs 0.89 | -29% |
+| World | -0.51 | -0.13 | -1.33 | 0.57 vs 0.70 | -38% |
 | US 1999–2012 | +1.88 | 0.55 | +0.39 | 0.49 vs 0.49 | – |
 *✔ passes the 2.87 gate (Bonferroni over 12 cells); ✖ significantly negative. 2013–2026 unless stated.*
 
@@ -52,17 +59,17 @@
 | Universe | Names / groups | L/S return / yr | L/S t | L/S CAPM alpha (t) | L/S beta | Long-only CAGR | Long-only Sharpe | Long-only max DD | EW CAGR | EW Sharpe | Size-weighted CAGR |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | US | 499 / 10 | -2.2% | -0.55 | -10.4% (-2.8) | 0.62 | +10.2% | 0.53 | -45% | +12.7% | 0.85 | +14.9% |
-| EU | 260 / 10 | -4.3% | -1.19 | -6.1% (-1.5) | 0.16 | +5.7% | 0.41 | -29% | +10.1% | 0.74 | +10.2% |
-| UK | 330 / 10 | +4.3% | 1.52 | +3.1% (1.0) | 0.13 | +14.8% | 1.06 | -25% | +8.8% | 0.67 | +7.8% |
+| EU | 268 / 10 | -5.7% | -1.62 | -7.0% (-1.8) | 0.12 | +4.3% | 0.34 | -33% | +10.0% | 0.74 | +10.2% |
+| UK | 333 / 10 | +3.6% | 1.34 | +2.5% (0.8) | 0.12 | +14.4% | 1.04 | -25% | +8.8% | 0.67 | +7.9% |
 | DK | 20 / 3 | -0.8% | -0.23 | -1.8% (-0.5) | 0.08 | +11.7% | 0.71 | -38% | +12.1% | 0.83 | +10.2% |
-| SCANDI | 70 / 5 | -0.1% | -0.02 | -2.5% (-0.9) | 0.19 | +11.6% | 0.71 | -29% | +12.3% | 0.89 | +11.0% |
-| World | 1088 / 10 | -0.9% | -0.38 | -4.5% (-2.0) | 0.32 | +9.8% | 0.58 | -37% | +10.5% | 0.71 | +10.3% |
+| SCANDI | 72 / 5 | +0.1% | 0.04 | -2.2% (-0.8) | 0.18 | +11.8% | 0.73 | -29% | +12.2% | 0.89 | +11.0% |
+| World | 1097 / 10 | -1.2% | -0.51 | -4.7% (-2.1) | 0.31 | +9.6% | 0.57 | -38% | +10.4% | 0.70 | +10.4% |
 
 *Monthly, local currency (World in USD). L/S = equal-weighted smallest names in the universe minus largest names, net of 10 bp per side on turnover, a size-tiered borrow fee on the short leg and, where the book is net long cash, financing at the USD risk-free rate + 0.5%. Newey-West t (6 lags). CAPM vs the equal-weight universe. Size-weighted universe = market-cap weights in the US, traded-value weights elsewhere (a proxy for the index).*
 
 ![Growth](../figures/xs_FS07_growth.png)
 
-**Read with care.** A long/short book with a negative beta shows a large CAPM alpha in a rising market. The factor-model alpha in section 7, after momentum, value and the other themes, is the better guide: here the L/S CAPM alpha ranges -10.4% to +3.1% and the factor alpha -5.5% to +5.4%.
+**Read with care.** A long/short book with a negative beta shows a large CAPM alpha in a rising market. The factor-model alpha in section 7, after momentum, value and the other themes, is the better guide: here the L/S CAPM alpha ranges -10.4% to +2.5% and the factor alpha -6.3% to +4.8%.
 
 ## 3. Where the Sharpe comes from
 
@@ -150,31 +157,31 @@ JKP 7 themes (US, UK, DK, World) or French Europe 5F + WML (EU, SCANDI); Newey-W
 | Universe | Factor model | Alpha / yr | t(alpha) | R² | Loadings with &#124;t&#124; ≥ 2 (t) |
 |---|---|---|---|---|---|
 | US | JKP USA 7 themes | -2.6% | -1.12 | 0.78 | mkt +0.22 (+3.8), size +0.44 (+3.6), value +0.75 (+6.7), momentum -0.22 (-2.5), low_risk -0.37 (-2.3), quality -0.62 (-4.1) |
-| EU | French Europe 5F + WML | -5.2% | -1.60 | 0.20 | SMB +0.47 (+3.4), HML +0.36 (+2.1) |
-| UK | JKP GBR 7 themes | +5.4% | 2.29 | 0.41 | size +0.97 (+8.2), value -0.46 (-3.5) |
+| EU | French Europe 5F + WML | -6.3% | -2.07 | 0.21 | SMB +0.50 (+3.6), HML +0.37 (+2.3) |
+| UK | JKP GBR 7 themes | +4.8% | 2.10 | 0.40 | size +0.98 (+7.6), value -0.46 (-3.3) |
 | DK | JKP DNK 7 themes | -1.9% | -0.52 | 0.15 | size +0.53 (+3.0), low_risk +0.32 (+2.3) |
-| SCANDI | French Europe 5F + WML | -0.7% | -0.30 | 0.10 | SMB +0.47 (+2.4) |
-| World | JKP World 7 themes | -5.5% | -2.71 | 0.60 | mkt +0.12 (+3.4), size +0.63 (+5.2), value +0.42 (+4.0), short_term_reversal +0.35 (+2.4) |
+| SCANDI | French Europe 5F + WML | -0.6% | -0.24 | 0.10 | SMB +0.46 (+2.4) |
+| World | JKP World 7 themes | -5.6% | -2.73 | 0.59 | mkt +0.11 (+3.1), size +0.59 (+4.8), value +0.43 (+4.1), short_term_reversal +0.34 (+2.2) |
 
 **Long-only**
 
 | Universe | Factor model | Alpha / yr | t(alpha) | R² | Loadings with &#124;t&#124; ≥ 2 (t) |
 |---|---|---|---|---|---|
 | US | JKP USA 7 themes | +2.1% | 1.16 | 0.94 | mkt +1.07 (+23.7), value +0.69 (+7.1), momentum -0.25 (-4.9), low_risk -0.33 (-2.3), quality -0.40 (-2.7), short_term_reversal +0.41 (+2.2) |
-| EU | French Europe 5F + WML | +0.9% | 0.37 | 0.64 | Mkt-RF +0.74 (+10.4), HML +0.43 (+2.5) |
-| UK | JKP GBR 7 themes | +11.1% | 4.38 | 0.70 | mkt +0.51 (+8.8), size +0.31 (+2.9), low_risk -0.36 (-2.6) |
+| EU | French Europe 5F + WML | -0.2% | -0.10 | 0.63 | Mkt-RF +0.70 (+10.2), HML +0.45 (+2.9) |
+| UK | JKP GBR 7 themes | +10.8% | 4.37 | 0.70 | mkt +0.51 (+8.7), size +0.31 (+2.8), low_risk -0.36 (-2.7) |
 | DK | JKP DNK 7 themes | +4.1% | 1.05 | 0.61 | mkt +0.77 (+9.8), momentum -0.20 (-2.2) |
-| SCANDI | French Europe 5F + WML | +7.1% | 2.30 | 0.51 | Mkt-RF +0.76 (+8.9) |
-| World | JKP World 7 themes | +2.8% | 1.15 | 0.87 | mkt +0.77 (+14.3), size +0.33 (+3.3), value +0.51 (+4.4), low_risk -0.23 (-2.2) |
+| SCANDI | French Europe 5F + WML | +7.2% | 2.41 | 0.51 | Mkt-RF +0.76 (+9.0) |
+| World | JKP World 7 themes | +2.6% | 1.10 | 0.87 | mkt +0.77 (+14.4), size +0.29 (+2.8), value +0.51 (+4.4), low_risk -0.22 (-2.1) |
 
 ## 8. Statistical detail
 
 - **Gate:** |t| > 2.87 (2 books × 6 universes, Bonferroni 0.05/12, two-sided).
-- **L/S mean:** positive in 1 of the six; passes in 0 of 6.
-- **L/S CAPM alpha:** -10.4% to +3.1%, |t| past the gate in 0 of 6.
-- **Long-only:** Sharpe above the equal-weight universe in 1 of the six; alpha -6.2% to +6.4%, passing in 1 of 6.
-- **Probabilistic Sharpe** of the L/S, P(true Sharpe > 0): US 0.31, EU 0.10, UK 0.94, DK 0.42, SCANDI 0.49, World 0.36.
-- **Publication decay:** gross L/S -5.9% to +14.1% a year in 2013–19 against -4.4% to -1.2% in 2020–26.
+- **L/S mean:** positive in 2 of the six; passes in 0 of 6.
+- **L/S CAPM alpha:** -10.4% to +2.5%, |t| past the gate in 0 of 6.
+- **Long-only:** Sharpe above the equal-weight universe in 1 of the six; alpha -6.2% to +6.1%, passing in 1 of 6.
+- **Probabilistic Sharpe** of the L/S, P(true Sharpe > 0): US 0.31, EU 0.04, UK 0.91, DK 0.42, SCANDI 0.51, World 0.32.
+- **Publication decay:** gross L/S -8.1% to +12.8% a year in 2013–19 against -4.4% to -1.2% in 2020–26.
 
 ## 9. What goes wrong, and how to fix it
 
@@ -185,13 +192,13 @@ JKP 7 themes (US, UK, DK, World) or French Europe 5F + WML (EU, SCANDI); Newey-W
 | Universe | L/S gross / yr | Beta | Beta drag / yr | CAPM alpha (gross) | Costs / yr | Long leg vs EW / yr | EW vs short leg / yr | Turnover / month | Worst months |
 |---|---|---|---|---|---|---|---|---|---|
 | US | -0.9% | 0.53 | +6.9% | -7.8% | -0.3% | -0.9% | +0.1% | 14% | 2019-08 -10%, 2015-07 -6%, 2015-12 -6% |
-| EU | -5.9% | 0.07 | +0.7% | -6.6% | -0.3% | -4.5% | -1.4% | 13% | 2014-05 -6%, 2014-10 -6%, 2015-11 -5% |
-| UK | +14.1% | -0.19 | -2.2% | +16.4% | -0.4% | +9.4% | +4.7% | 19% | 2018-04 -4%, 2016-10 -4%, 2017-12 -3% |
+| EU | -8.1% | 0.04 | +0.5% | -8.5% | -0.3% | -6.6% | -1.5% | 14% | 2014-05 -7%, 2014-10 -6%, 2019-02 -6% |
+| UK | +12.8% | -0.22 | -2.6% | +15.3% | -0.4% | +8.9% | +3.9% | 17% | 2016-10 -4%, 2018-04 -4%, 2014-02 -3% |
 | DK | +0.8% | -0.08 | -1.2% | +2.0% | -0.3% | -0.6% | +1.4% | 15% | 2015-02 -8%, 2014-02 -7%, 2014-05 -7% |
-| SCANDI | +3.1% | 0.17 | +2.7% | +0.4% | -0.2% | -0.6% | +3.6% | 9% | 2015-09 -5%, 2013-10 -4%, 2017-07 -4% |
-| World | +1.8% | 0.23 | +2.5% | -0.6% | -0.3% | +0.4% | +1.5% | 14% | 2019-08 -5%, 2014-11 -3%, 2018-12 -3% |
+| SCANDI | +3.1% | 0.16 | +2.5% | +0.6% | -0.2% | -0.4% | +3.5% | 8% | 2013-10 -4%, 2014-03 -4%, 2017-07 -4% |
+| World | +1.2% | 0.22 | +2.3% | -1.2% | -0.3% | -0.1% | +1.2% | 14% | 2019-08 -4%, 2015-07 -3%, 2014-11 -3% |
 
-On average across the six universes the gross spread was +2.2% a year, of which the market exposure (beta +0.12) contributed +1.6%; the beta-adjusted spread (CAPM alpha) was +0.6%. Costs took 0.3% a year at 14% monthly turnover across both legs. The long leg beat the universe by +0.5% and the short leg lagged it by +1.6% a year, so most of the spread comes from the short side. Holding longer does not change the picture much: the gross spread 2, 3 and 6 months after formation averages +0.3%, +0.2%, -0.9% a year.
+On average across the six universes the gross spread was +1.5% a year, of which the market exposure (beta +0.11) contributed +1.4%; the beta-adjusted spread (CAPM alpha) was +0.1%. Costs took 0.3% a year at 13% monthly turnover across both legs. The long leg beat the universe by +0.1% and the short leg lagged it by +1.4% a year, so most of the spread comes from the short side. Holding longer does not change the picture much: the gross spread 2, 3 and 6 months after formation averages +0.6%, +0.4%, -0.6% a year.
 
 ### 9.2 The fix ladder
 
@@ -199,20 +206,20 @@ X0 baseline → X1 **beta-neutral legs** (each leg scaled by 1/its ex-ante beta)
 
 | Step | Design Sharpe (avg) | Δ design (p) | Holdout Sharpe (book) | Δ holdout (p) | Universes improved | Holdout return / yr | Holdout max DD | Holdout alpha vs EW (t) | Costs / yr |
 |---|---|---|---|---|---|---|---|---|---|
-| X0 baseline | 0.19 | – | -0.34 | – | – | -3.0% | -27% | -6.1% (-2.0) | 0.3% |
-| X1 beta-neutral legs | 0.25 | +0.26 (p 0.035) | -0.64 | -0.30 (p 0.994) | 1 of 6 | -5.3% | -34% | -7.3% (-2.3) | 0.4% |
-| X2 + turnover buffer | 0.37 | +0.23 (p 0.081) | -0.26 | +0.37 (p 0.020) | 5 of 6 | -1.6% | -18% | -2.7% (-1.2) | 0.1% |
-| X3 + volatility targeting | 0.34 | -0.25 (p 0.753) | -0.37 | -0.11 (p 0.882) | 1 of 6 | -3.0% | -22% | -4.7% (-1.5) | 0.1% |
+| X0 baseline | 0.10 | – | -0.35 | – | – | -3.0% | -27% | -6.0% (-2.0) | 0.3% |
+| X1 beta-neutral legs | 0.17 | +0.26 (p 0.035) | -0.65 | -0.30 (p 0.994) | 1 of 6 | -5.3% | -34% | -7.2% (-2.3) | 0.4% |
+| X2 + turnover buffer | 0.30 | +0.26 (p 0.062) | -0.26 | +0.39 (p 0.016) | 5 of 6 | -1.6% | -18% | -2.6% (-1.2) | 0.1% |
+| X3 + volatility targeting | 0.27 | -0.26 (p 0.762) | -0.37 | -0.11 (p 0.888) | 1 of 6 | -2.9% | -23% | -4.6% (-1.5) | 0.1% |
 
 *✔ = passes the gate in the holdout. Design Sharpe = average across universes; tests and holdout columns use the six-universe equal-weighted book.*
 
 ![Ladder](../figures/xs_FS07_ladder.png)
 
 - **X1 beta-neutral legs:** +0.26 design, -0.30 holdout; helps in one window and hurts in the other: not reliable.
-- **X2 + turnover buffer:** +0.23 design, +0.37 holdout; helps in both windows but does not pass the gate.
-- **X3 + volatility targeting:** -0.25 design, -0.11 holdout; hurts in both windows.
+- **X2 + turnover buffer:** +0.26 design, +0.39 holdout; helps in both windows but does not pass the gate.
+- **X3 + volatility targeting:** -0.26 design, -0.11 holdout; hurts in both windows.
 
-**Where it ends:** holdout Sharpe -0.34 → -0.37, return -3.0% → -3.0% a year (six-universe book).
+**Where it ends:** holdout Sharpe -0.35 → -0.37, return -3.0% → -2.9% a year (six-universe book).
 
 ## 10. Caveats
 
@@ -259,27 +266,27 @@ X0 baseline → X1 **beta-neutral legs** (each leg scaled by 1/its ex-ante beta)
 | EW universe | +13.2% | +12.7% | 15.5% | 0.85 [0.42, 1.42] | 1.30 | -27% | 68% | 4.26 | 1.00 | – | 9.2% |
 | Size-weighted universe | +14.9% | +14.9% | 14.2% | 1.05 [0.60, 1.61] | 1.73 | -24% | 69% | 5.29 | 0.86 | +3.6% (2.3) | 8.3% |
 
-**EU (11 national blue-chip indices, point-in-time)**, median 260 names, 10 groups
+**EU (11 national blue-chip indices, point-in-time)**, median 268 names, 10 groups
 
 | Book | Mean / yr | CAGR | Vol | Sharpe [95% CI] | Sortino | Max DD | Hit | t(mean) | Beta | Alpha/yr (t) | CVaR 95% (month) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| L/S (net) | -4.3% | -4.9% | 11.8% | -0.37 [-1.00, 0.17] | -0.60 | -59% | 39% | -1.19 | 0.16 | -6.1% (-1.5) | 6.2% |
-| Long-only (net) | +6.9% | +5.7% | 16.9% | 0.41 [-0.04, 0.92] | 0.52 | -29% | 57% | 1.66 | 1.03 | -4.1% (-1.6) | 10.2% |
-| Smallest names in the universe (gross) | +7.1% | +5.8% | 16.9% | 0.42 [-0.03, 0.93] | 0.54 | -29% | 57% | 1.70 | 1.03 | -4.0% (-1.6) | 10.2% |
-| Largest names (gross) | +10.9% | +10.4% | 13.9% | 0.78 [0.30, 1.34] | 1.18 | -28% | 61% | 3.22 | 0.87 | +1.6% (0.8) | 8.3% |
-| EW universe | +10.7% | +10.1% | 14.5% | 0.74 [0.28, 1.29] | 1.13 | -26% | 62% | 3.18 | 1.00 | – | 8.5% |
-| Size-weighted universe | +10.6% | +10.2% | 13.7% | 0.77 [0.32, 1.29] | 1.21 | -25% | 58% | 3.37 | 0.91 | +0.9% (0.7) | 7.9% |
+| L/S (net) | -5.7% | -6.2% | 11.6% | -0.49 [-1.13, 0.06] | -0.73 | -62% | 42% | -1.62 | 0.12 | -7.0% (-1.8) | 6.2% |
+| Long-only (net) | +5.5% | +4.3% | 16.4% | 0.34 [-0.13, 0.85] | 0.40 | -33% | 55% | 1.35 | 1.00 | -5.1% (-2.0) | 9.9% |
+| Smallest names in the universe (gross) | +5.7% | +4.4% | 16.4% | 0.35 [-0.12, 0.86] | 0.42 | -33% | 55% | 1.39 | 1.00 | -4.9% (-2.0) | 9.9% |
+| Largest names (gross) | +10.8% | +10.3% | 14.0% | 0.78 [0.30, 1.33] | 1.18 | -28% | 61% | 3.19 | 0.87 | +1.6% (0.8) | 8.2% |
+| EW universe | +10.6% | +10.0% | 14.4% | 0.74 [0.28, 1.29] | 1.12 | -27% | 61% | 3.13 | 1.00 | – | 8.5% |
+| Size-weighted universe | +10.7% | +10.2% | 13.8% | 0.77 [0.32, 1.30] | 1.21 | -25% | 58% | 3.37 | 0.91 | +1.0% (0.7) | 7.9% |
 
-**UK (FTSE 350, point-in-time)**, median 330 names, 10 groups
+**UK (FTSE 350, point-in-time)**, median 333 names, 10 groups
 
 | Book | Mean / yr | CAGR | Vol | Sharpe [95% CI] | Sortino | Max DD | Hit | t(mean) | Beta | Alpha/yr (t) | CVaR 95% (month) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| L/S (net) | +4.3% | +3.9% | 9.9% | 0.43 [-0.18, 1.07] | 0.62 | -42% | 55% | 1.52 | 0.13 | +3.1% (1.0) | 5.0% |
-| Long-only (net) | +14.8% | +14.8% | 13.9% | 1.06 [0.55, 1.74] | 1.78 | -25% | 67% | 4.29 | 0.89 | +6.4% (4.1) | 8.2% |
-| Smallest names in the universe (gross) | +15.2% | +15.2% | 13.9% | 1.09 [0.57, 1.77] | 1.83 | -24% | 68% | 4.39 | 0.89 | +6.7% (4.3) | 8.2% |
-| Largest names (gross) | +10.1% | +9.7% | 12.9% | 0.79 [0.24, 1.44] | 1.18 | -26% | 64% | 2.97 | 0.76 | +2.9% (1.2) | 7.6% |
-| EW universe | +9.5% | +8.8% | 14.2% | 0.67 [0.19, 1.27] | 0.94 | -30% | 59% | 2.84 | 1.00 | – | 8.8% |
-| Size-weighted universe | +8.4% | +7.8% | 12.9% | 0.65 [0.16, 1.25] | 0.90 | -28% | 62% | 2.68 | 0.83 | +0.4% (0.2) | 7.8% |
+| L/S (net) | +3.6% | +3.2% | 10.0% | 0.36 [-0.22, 0.96] | 0.50 | -41% | 55% | 1.34 | 0.12 | +2.5% (0.8) | 5.0% |
+| Long-only (net) | +14.5% | +14.4% | 13.9% | 1.04 [0.53, 1.72] | 1.72 | -25% | 66% | 4.27 | 0.88 | +6.1% (3.9) | 8.3% |
+| Smallest names in the universe (gross) | +14.8% | +14.8% | 13.9% | 1.06 [0.55, 1.74] | 1.77 | -25% | 67% | 4.36 | 0.88 | +6.4% (4.1) | 8.2% |
+| Largest names (gross) | +10.5% | +10.1% | 12.9% | 0.81 [0.27, 1.47] | 1.22 | -26% | 64% | 3.12 | 0.76 | +3.2% (1.3) | 7.6% |
+| EW universe | +9.5% | +8.8% | 14.2% | 0.67 [0.19, 1.27] | 0.94 | -30% | 58% | 2.84 | 1.00 | – | 8.9% |
+| Size-weighted universe | +8.5% | +7.9% | 12.9% | 0.66 [0.17, 1.26] | 0.92 | -28% | 62% | 2.74 | 0.83 | +0.6% (0.3) | 7.9% |
 
 **DK (OMXC25, point-in-time)**, median 20 names, 3 groups
 
@@ -292,27 +299,27 @@ X0 baseline → X1 **beta-neutral legs** (each leg scaled by 1/its ex-ante beta)
 | EW universe | +12.6% | +12.1% | 15.2% | 0.83 [0.31, 1.44] | 1.28 | -33% | 66% | 3.31 | 1.00 | – | 8.8% |
 | Size-weighted universe | +11.1% | +10.2% | 16.4% | 0.68 [0.11, 1.33] | 0.94 | -40% | 62% | 2.55 | 0.93 | -0.6% (-0.2) | 10.7% |
 
-**SCANDI (OMXC25 + OMXS30 + OMXH25, point-in-time)**, median 70 names, 5 groups
+**SCANDI (OMXC25 + OMXS30 + OMXH25, point-in-time)**, median 72 names, 5 groups
 
 | Book | Mean / yr | CAGR | Vol | Sharpe [95% CI] | Sortino | Max DD | Hit | t(mean) | Beta | Alpha/yr (t) | CVaR 95% (month) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| L/S (net) | -0.1% | -0.7% | 11.0% | -0.01 [-0.47, 0.45] | -0.09 | -34% | 47% | -0.02 | 0.19 | -2.5% (-0.9) | 6.3% |
-| Long-only (net) | +12.6% | +11.6% | 17.6% | 0.71 [0.25, 1.24] | 1.05 | -29% | 58% | 2.99 | 1.12 | -1.6% (-0.9) | 10.5% |
-| Smallest names in the universe (gross) | +12.7% | +11.7% | 17.6% | 0.72 [0.26, 1.24] | 1.06 | -29% | 58% | 3.01 | 1.12 | -1.5% (-0.9) | 10.4% |
-| Largest names (gross) | +12.3% | +11.8% | 14.2% | 0.86 [0.41, 1.40] | 1.33 | -25% | 65% | 3.98 | 0.93 | +0.5% (0.4) | 8.8% |
-| EW universe | +12.6% | +12.3% | 14.2% | 0.89 [0.37, 1.52] | 1.38 | -29% | 66% | 3.64 | 1.00 | – | 8.4% |
-| Size-weighted universe | +11.4% | +11.0% | 13.5% | 0.84 [0.37, 1.41] | 1.32 | -26% | 63% | 3.59 | 0.90 | -0.0% (-0.0) | 8.1% |
+| L/S (net) | +0.1% | -0.5% | 11.0% | 0.01 [-0.48, 0.48] | -0.07 | -34% | 48% | 0.04 | 0.18 | -2.2% (-0.8) | 6.2% |
+| Long-only (net) | +12.7% | +11.8% | 17.5% | 0.73 [0.26, 1.26] | 1.09 | -29% | 59% | 3.02 | 1.11 | -1.2% (-0.7) | 10.2% |
+| Smallest names in the universe (gross) | +12.8% | +11.9% | 17.5% | 0.73 [0.26, 1.26] | 1.10 | -29% | 59% | 3.03 | 1.11 | -1.1% (-0.6) | 10.2% |
+| Largest names (gross) | +12.2% | +11.8% | 14.3% | 0.86 [0.41, 1.39] | 1.32 | -25% | 64% | 3.97 | 0.93 | +0.6% (0.4) | 8.9% |
+| EW universe | +12.6% | +12.2% | 14.2% | 0.89 [0.37, 1.51] | 1.38 | -29% | 66% | 3.61 | 1.00 | – | 8.4% |
+| Size-weighted universe | +11.4% | +11.0% | 13.5% | 0.84 [0.37, 1.41] | 1.32 | -26% | 63% | 3.59 | 0.90 | +0.1% (0.0) | 8.1% |
 
-**World (US + UK + EU, point-in-time)**, median 1088 names, 10 groups
+**World (US + UK + EU, point-in-time)**, median 1097 names, 10 groups
 
 | Book | Mean / yr | CAGR | Vol | Sharpe [95% CI] | Sortino | Max DD | Hit | t(mean) | Beta | Alpha/yr (t) | CVaR 95% (month) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| L/S (net) | -0.9% | -1.3% | 9.3% | -0.10 [-0.60, 0.39] | -0.20 | -32% | 50% | -0.38 | 0.32 | -4.5% (-2.0) | 5.3% |
-| Long-only (net) | +11.3% | +9.8% | 19.6% | 0.58 [0.12, 1.13] | 0.79 | -37% | 59% | 2.46 | 1.17 | -1.9% (-1.3) | 11.6% |
-| Smallest names in the universe (gross) | +11.6% | +10.1% | 19.6% | 0.59 [0.14, 1.14] | 0.81 | -37% | 59% | 2.51 | 1.17 | -1.7% (-1.1) | 11.6% |
-| Largest names (gross) | +11.9% | +11.4% | 14.1% | 0.84 [0.37, 1.43] | 1.30 | -28% | 66% | 3.65 | 0.85 | +2.3% (2.0) | 8.4% |
-| EW universe | +11.3% | +10.5% | 16.0% | 0.71 [0.25, 1.27] | 1.02 | -30% | 62% | 3.07 | 1.00 | – | 9.7% |
-| Size-weighted universe | +11.0% | +10.3% | 14.8% | 0.74 [0.28, 1.31] | 1.10 | -28% | 61% | 3.19 | 0.91 | +0.7% (0.8) | 8.9% |
+| L/S (net) | -1.2% | -1.6% | 9.1% | -0.13 [-0.64, 0.36] | -0.24 | -31% | 52% | -0.51 | 0.31 | -4.7% (-2.1) | 5.1% |
+| Long-only (net) | +11.1% | +9.6% | 19.4% | 0.57 [0.12, 1.12] | 0.77 | -38% | 60% | 2.43 | 1.16 | -2.0% (-1.3) | 11.5% |
+| Smallest names in the universe (gross) | +11.3% | +9.8% | 19.4% | 0.58 [0.13, 1.14] | 0.80 | -38% | 60% | 2.48 | 1.16 | -1.8% (-1.2) | 11.5% |
+| Largest names (gross) | +11.9% | +11.5% | 14.1% | 0.84 [0.36, 1.43] | 1.30 | -28% | 66% | 3.66 | 0.85 | +2.3% (2.1) | 8.4% |
+| EW universe | +11.2% | +10.4% | 16.0% | 0.70 [0.24, 1.27] | 1.01 | -30% | 63% | 3.05 | 1.00 | – | 9.7% |
+| Size-weighted universe | +11.1% | +10.4% | 14.8% | 0.75 [0.28, 1.32] | 1.12 | -28% | 61% | 3.22 | 0.91 | +0.9% (1.0) | 8.9% |
 
 *Sharpe CI: stationary bootstrap (mean block 6 months, 5,000 draws). Max drawdown on monthly returns.*
 
@@ -320,39 +327,39 @@ X0 baseline → X1 **beta-neutral legs** (each leg scaled by 1/its ex-ante beta)
 
 | Year | US | EU | UK | DK | SCANDI | World |
 |---|---|---|---|---|---|---|
-| 2013 | +7.0% | +2.7% | +15.2% | +7.8% | -1.8% | +8.5% |
-| 2014 | -1.4% | -22.3% | +11.8% | -2.9% | -8.0% | -4.0% |
-| 2015 | -19.0% | -9.6% | +24.4% | -16.6% | +4.1% | -6.2% |
-| 2016 | +20.1% | -5.0% | +4.1% | -1.7% | +19.6% | +8.4% |
-| 2017 | -10.3% | +1.0% | +24.8% | +15.6% | -2.9% | +2.1% |
-| 2018 | -4.9% | -7.0% | +9.1% | +14.3% | -2.6% | -1.2% |
-| 2019 | -1.4% | -3.8% | +8.0% | -14.7% | +8.5% | +0.6% |
-| 2020 | -5.1% | -13.1% | +14.7% | -19.5% | +3.5% | +0.3% |
-| 2021 | +2.1% | -11.0% | -0.6% | +3.6% | -8.0% | -2.8% |
-| 2022 | +7.6% | +15.8% | -15.9% | -15.4% | -6.8% | +3.6% |
-| 2023 | -8.8% | -2.8% | -5.9% | +11.0% | -8.7% | -3.7% |
-| 2024 | -13.3% | -2.5% | -11.8% | +8.1% | -6.8% | -10.2% |
-| 2025 | -11.5% | +7.0% | -10.1% | +3.0% | +9.6% | -6.3% |
-| 2026 | -1.9% | -10.4% | -4.3% | -6.3% | -4.4% | -5.1% |
+| 2013 | +7.0% | -2.0% | +12.7% | +7.8% | +1.7% | +7.0% |
+| 2014 | -1.4% | -23.4% | +8.1% | -2.9% | -12.0% | -5.9% |
+| 2015 | -19.0% | -13.7% | +23.4% | -16.6% | +6.5% | -7.2% |
+| 2016 | +20.1% | -4.8% | +3.1% | -1.7% | +19.0% | +8.7% |
+| 2017 | -10.3% | +1.8% | +23.8% | +15.6% | -3.0% | +3.0% |
+| 2018 | -4.9% | -7.6% | +8.9% | +14.3% | -4.3% | -2.2% |
+| 2019 | -1.4% | -8.1% | +6.9% | -14.7% | +9.7% | +0.2% |
+| 2020 | -5.1% | -11.6% | +13.7% | -19.5% | +5.5% | -1.1% |
+| 2021 | +2.1% | -8.7% | -0.5% | +3.6% | -7.8% | -1.3% |
+| 2022 | +7.6% | +17.2% | -15.2% | -15.4% | -6.8% | +5.2% |
+| 2023 | -8.8% | -7.9% | -6.7% | +11.0% | -8.7% | -4.5% |
+| 2024 | -13.3% | -4.2% | -10.8% | +8.1% | -6.8% | -10.4% |
+| 2025 | -11.5% | +2.3% | -9.7% | +3.0% | +9.8% | -5.8% |
+| 2026 | -1.9% | -7.6% | -4.7% | -6.3% | -4.4% | -5.1% |
 
 **Calendar-year returns, long-only (net)**
 
 | Year | US | EU | UK | DK | SCANDI | World |
 |---|---|---|---|---|---|---|
-| 2013 | +34.6% | +16.8% | +30.4% | +38.8% | +9.5% | +31.1% |
-| 2014 | +11.5% | -13.2% | +9.4% | +16.8% | +2.6% | -1.8% |
-| 2015 | -16.0% | +0.4% | +15.0% | +18.7% | +13.8% | -7.7% |
-| 2016 | +30.7% | +16.3% | +38.4% | +8.1% | +41.4% | +20.8% |
-| 2017 | +6.7% | +14.9% | +39.6% | +22.5% | +11.5% | +24.5% |
-| 2018 | -7.0% | -16.3% | -2.8% | -7.4% | -9.1% | -11.5% |
-| 2019 | +24.8% | +24.7% | +29.0% | +8.8% | +37.5% | +26.0% |
-| 2020 | +5.0% | -7.6% | +4.2% | +12.1% | +20.2% | +7.4% |
-| 2021 | +30.4% | +9.8% | +18.0% | +22.0% | +19.7% | +16.7% |
-| 2022 | -11.7% | +1.4% | -8.7% | -21.9% | -14.4% | -11.9% |
-| 2023 | +12.0% | +7.5% | +5.9% | +14.1% | +4.4% | +14.7% |
-| 2024 | +6.1% | +3.7% | +6.0% | +3.7% | -0.2% | +3.1% |
-| 2025 | +6.6% | +27.6% | +20.0% | +24.8% | +25.3% | +23.8% |
-| 2026 | +19.2% | +1.9% | +7.9% | +10.8% | +9.7% | +10.8% |
+| 2013 | +34.6% | +11.7% | +29.1% | +38.8% | +11.3% | +29.9% |
+| 2014 | +11.5% | -15.6% | +8.4% | +16.8% | -0.9% | -3.2% |
+| 2015 | -16.0% | -3.8% | +16.4% | +18.7% | +16.9% | -8.0% |
+| 2016 | +30.7% | +15.4% | +35.5% | +8.1% | +40.7% | +20.8% |
+| 2017 | +6.7% | +16.3% | +38.7% | +22.5% | +11.3% | +24.8% |
+| 2018 | -7.0% | -16.8% | -2.0% | -7.4% | -10.0% | -11.9% |
+| 2019 | +24.8% | +19.0% | +28.6% | +8.8% | +38.7% | +25.4% |
+| 2020 | +5.0% | -5.1% | +3.8% | +12.1% | +22.6% | +5.4% |
+| 2021 | +30.4% | +14.0% | +17.8% | +22.0% | +20.0% | +18.6% |
+| 2022 | -11.7% | +2.4% | -8.7% | -21.9% | -14.3% | -10.4% |
+| 2023 | +12.0% | +2.5% | +5.0% | +14.1% | +4.4% | +13.3% |
+| 2024 | +6.1% | +1.3% | +6.0% | +3.7% | -0.2% | +2.8% |
+| 2025 | +6.6% | +22.9% | +20.4% | +24.8% | +25.5% | +23.8% |
+| 2026 | +19.2% | +4.0% | +7.5% | +10.8% | +9.7% | +11.3% |
 
 ### B. Trading record and current book
 
@@ -361,11 +368,11 @@ The rebalance log per universe is in `results/xs_FS07_record_<universe>.csv` (na
 | Universe | Rebalances | Names long / short | Turnover long leg / month | Turnover short leg / month | L/S months positive | Worst L/S month | When |
 |---|---|---|---|---|---|---|---|
 | US | 163 | 50 / 49 | 9% | 4% | 47% | -24.2% | 2020-03 |
-| EU | 163 | 26 / 26 | 6% | 6% | 39% | -9.4% | 2020-07 |
-| UK | 163 | 33 / 33 | 15% | 5% | 55% | -8.7% | 2022-01 |
+| EU | 163 | 27 / 26 | 6% | 6% | 42% | -8.7% | 2020-07 |
+| UK | 163 | 34 / 33 | 14% | 5% | 55% | -8.7% | 2022-01 |
 | DK | 163 | 7 / 6 | 10% | 6% | 53% | -12.6% | 2020-03 |
-| SCANDI | 163 | 14 / 14 | 4% | 6% | 47% | -8.6% | 2024-10 |
-| World | 163 | 109 / 108 | 10% | 5% | 50% | -14.2% | 2020-03 |
+| SCANDI | 163 | 15 / 14 | 3% | 6% | 48% | -8.6% | 2024-10 |
+| World | 163 | 110 / 109 | 9% | 5% | 52% | -14.1% | 2020-03 |
 
 **Current book** (signal at 31 August 2026; first 8 names per leg)
 
@@ -385,14 +392,14 @@ The rebalance log per universe is in `results/xs_FS07_record_<universe>.csv` (na
 | Academic style | Size premium (Fama-French SMB) |
 | Signal | Price only (daily total returns) |
 | Cross-section vs time series | **Cross-sectional**: stocks ranked against each other each month |
-| Horizon and turnover | One month; 14% of the two legs replaced monthly |
+| Horizon and turnover | One month; 13% of the two legs replaced monthly |
 | Market exposure | L/S beta 0.08 to 0.62 |
-| Payoff shape | Treynor–Mazuy γ -2.21 to 1.24 (t -2.6 to 0.8); worst 10% of market months -3.2% to -0.7% a month, best 10% -0.9% to +5.2% |
+| Payoff shape | Treynor–Mazuy γ -2.21 to 1.07 (t -2.6 to 0.7); worst 10% of market months -3.2% to -1.1% a month, best 10% -0.9% to +5.2% |
 | Nearest factor theme | size (3 of 6 universes), quality (1 of 6 universes) |
-| Nearest library signals (returns) | Momentum 12-1 (3 universes), Volatility (3 universes), Near 52-week high (2 universes) |
+| Nearest library signals (returns) | Momentum 12-1 (3 universes), Near 52-week high (2 universes), 55-day breakout (2 universes) |
 | Economic rationale | Risk (distress, illiquidity; Fama & French 1993) or mispricing; much of the historical premium came from the smallest, least liquid stocks and January. |
 | Publication | Banz 1981; Fama & French 1992–93; 'Is size dead?' (van Dijk 2011); 'Size matters, if you control your junk' (Asness et al. 2018) |
-| Where it fits | In the **low risk** cluster of the library; fully explained by its neighbours. |
+| Where it fits | In the **momentum** cluster of the library; fully explained by its neighbours. |
 
 ![Classification map](../figures/battery_map.png)
 
@@ -402,25 +409,25 @@ The signal among the 19 price signals of the shared library (`code/library.py`),
 
 | Signal (top minus bottom, raw sign) | Cluster | Likeness: stocks | Likeness: returns | Raw L/S, avg of 6 | CAPM alpha range | Universes alpha t ≥ +2 / ≤ −2 |
 |---|---|---|---|---|---|---|
-| Size **(this strategy)** | size | +1.00 | +1.00 | +0.1% | -3.8% to +9.9% | 1 / 0 |
-| Near 52-week high | momentum | +0.11 | +0.36 | +3.7% | +9.3% to +22.3% | 6 / 0 |
-| Momentum 12-1 | momentum | +0.12 | +0.33 | +7.2% | +4.3% to +19.4% | 5 / 0 |
-| Volatility (252 days) | low risk | -0.07 | -0.33 | +2.4% | -12.9% to -4.8% | 0 / 3 |
-| 55-day breakout | momentum | +0.05 | +0.32 | +1.4% | +4.1% to +13.0% | 4 / 0 |
-| Volatility | low risk | -0.04 | -0.32 | +1.1% | -13.7% to -7.9% | 0 / 5 |
-| Range (MAX−MIN) | low risk | -0.02 | -0.31 | -0.7% | -15.4% to -4.8% | 0 / 4 |
-| MIN5 | low risk | +0.04 | +0.30 | -0.9% | +2.3% to +13.7% | 4 / 0 |
-| MIN (worst day) | low risk | +0.02 | +0.30 | -0.7% | +3.3% to +11.1% | 4 / 0 |
-| Idiosyncratic vol (mirror) | low risk | -0.04 | -0.29 | -3.6% | -15.5% to -4.8% | 0 / 4 |
-| Beta | low risk | +0.02 | -0.28 | +4.4% | -12.6% to -4.2% | 0 / 4 |
-| MAX (best day) | low risk | -0.01 | -0.25 | +0.1% | -13.3% to -2.0% | 0 / 2 |
-| MAX5 | low risk | -0.01 | -0.24 | +0.6% | -11.3% to -3.5% | 0 / 2 |
-| Last month return | short-term reversal | +0.03 | +0.22 | +1.8% | -3.2% to +11.0% | 2 / 0 |
-| Above 52-week low | momentum | +0.07 | +0.15 | +7.5% | +5.2% to +13.6% | 4 / 0 |
-| Residual momentum | momentum | +0.02 | +0.11 | +6.4% | +8.0% to +12.2% | 6 / 0 |
-| Same-month seasonality | seasonality | +0.08 | +0.08 | -1.9% | -9.4% to +6.6% | 0 / 1 |
-| Net tail (MAX+MIN) | tail direction | +0.00 | +0.07 | -0.9% | -5.2% to +5.2% | 0 / 0 |
-| Skewness | tail direction | -0.01 | -0.06 | -0.4% | -6.7% to +3.9% | 0 / 2 |
+| Size **(this strategy)** | size | +1.00 | +1.00 | +0.4% | -3.5% to +9.9% | 1 / 0 |
+| Near 52-week high | momentum | +0.11 | +0.35 | +3.8% | +8.6% to +22.5% | 6 / 0 |
+| Momentum 12-1 | momentum | +0.12 | +0.33 | +7.2% | +4.9% to +19.7% | 5 / 0 |
+| Volatility (252 days) | low risk | -0.08 | -0.32 | +2.4% | -11.9% to -4.8% | 0 / 3 |
+| 55-day breakout | momentum | +0.05 | +0.31 | +1.6% | +4.3% to +13.5% | 4 / 0 |
+| Volatility | low risk | -0.04 | -0.30 | +0.9% | -13.3% to -7.9% | 0 / 5 |
+| Range (MAX−MIN) | low risk | -0.03 | -0.29 | -0.7% | -14.9% to -4.8% | 0 / 4 |
+| MIN5 | low risk | +0.04 | +0.29 | -0.9% | +2.0% to +13.4% | 4 / 0 |
+| MIN (worst day) | low risk | +0.03 | +0.28 | -0.6% | +3.1% to +10.8% | 4 / 0 |
+| Idiosyncratic vol (mirror) | low risk | -0.04 | -0.28 | -3.5% | -15.2% to -4.8% | 0 / 4 |
+| Beta | low risk | +0.02 | -0.27 | +4.6% | -12.6% to -4.2% | 0 / 4 |
+| MAX5 | low risk | -0.01 | -0.23 | +0.7% | -10.3% to -3.5% | 0 / 2 |
+| MAX (best day) | low risk | -0.01 | -0.23 | -0.0% | -13.4% to -2.0% | 0 / 2 |
+| Last month return | short-term reversal | +0.03 | +0.21 | +1.8% | -3.5% to +11.5% | 2 / 0 |
+| Above 52-week low | momentum | +0.08 | +0.15 | +7.6% | +5.1% to +14.3% | 4 / 0 |
+| Residual momentum | momentum | +0.02 | +0.11 | +6.6% | +8.2% to +12.2% | 6 / 0 |
+| Same-month seasonality | seasonality | +0.08 | +0.08 | -1.9% | -9.4% to +6.2% | 0 / 1 |
+| Net tail (MAX+MIN) | tail direction | +0.00 | +0.08 | -1.2% | -5.1% to +4.7% | 0 / 0 |
+| Skewness | tail direction | -0.01 | -0.05 | -0.4% | -5.9% to +3.9% | 0 / 1 |
 
 ![360 map](../figures/xs_FS07_map.png)
 
@@ -429,16 +436,16 @@ The signal among the 19 price signals of the shared library (`code/library.py`),
 | Universe | Alpha after neighbours / yr | t | R² | Neighbours with &#124;t&#124; ≥ 2 |
 |---|---|---|---|---|
 | US | +3.3% | 1.27 | 0.72 | Momentum 12-1 +0.39 (+4.8) |
-| EU | +1.4% | 0.40 | 0.17 | Idiosyncratic vol -0.30 (-2.2) |
-| UK | -1.5% | -0.57 | 0.14 | Same-month seasonality -0.15 (-3.8), Momentum 12-1 -0.12 (-2.2) |
+| EU | +4.3% | 1.25 | 0.19 | Idiosyncratic vol -0.27 (-2.1), Same-month seasonality +0.19 (+2.9) |
+| UK | -1.4% | -0.47 | 0.16 | Same-month seasonality -0.15 (-2.3), Momentum 12-1 -0.14 (-3.3) |
 | DK | +0.6% | 0.20 | 0.21 | Above 52-week low +0.22 (+2.2), Momentum 12-1 +0.24 (+2.3) |
-| SCANDI | +0.7% | 0.21 | 0.14 | Volatility -0.27 (-2.0) |
-| World | +1.6% | 0.80 | 0.54 | MIN5 -0.19 (-2.4) |
+| SCANDI | +0.2% | 0.07 | 0.13 | Volatility -0.29 (-2.2) |
+| World | +1.6% | 0.83 | 0.52 | MIN5 -0.22 (-2.7) |
 
 ![Double sort](../figures/xs_FS07_dsort.png)
 
-Holding Idiosyncratic vol fixed (down a column), moving from low to high Size changes the return by -0.5, -1.2 and -1.9 points a year; holding Size fixed (along a row), moving from low to high Idiosyncratic vol changes it by -0.7, -0.3 and -2.2.
-**Market direction.** Top-minus-bottom return in rising vs falling market months (six-universe average): -6% vs +11% a year. **Horizon:** the gross spread at 1, 2, 3 and 6 months after formation averages +0.1%, +0.3%, +0.2%, -0.9% a year.
+Holding Idiosyncratic vol fixed (down a column), moving from low to high Size changes the return by -0.1, -1.4 and -2.1 points a year; holding Size fixed (along a row), moving from low to high Idiosyncratic vol changes it by -0.3, -0.6 and -2.2.
+**Market direction.** Top-minus-bottom return in rising vs falling market months (six-universe average): -5% vs +11% a year. **Horizon:** the gross spread at 1, 2, 3 and 6 months after formation averages +0.4%, +0.6%, +0.4%, -0.6% a year.
 
 The full library, with the CAPM alpha of every signal in every universe:
 

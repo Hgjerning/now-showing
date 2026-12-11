@@ -1,5 +1,15 @@
 # FACTSHEET FS15 · The earlier history
 
+> **US, 1999–2012: a second source for this study's US cells (2 October 2026).** The pre-registered US re-run on
+> Sharadar's point-in-time S&P 500 (1999–2012) agrees in sign with this ART study for 11 of 19 battery signals; the
+> correlation of the 19 t-values is 0.68. Pre-registration, method and every result: `PREREG_US_1999_2012.md`.
+
+
+
+
+
+
+
 ### Do the conclusions hold in 1998–2013, with two bear markets they never saw?
 
 *Henrik Gjerning · Rude Investment Consulting · Project 10 sidebar: strategy factsheets · ART data January 1998 – March 2013*
@@ -13,7 +23,7 @@
 | Engine | identical to FS13/FS13c/FS14: same 19 signals and directions, costs, borrow fees, financing, filter, pruning and weighting rules |
 | Periods | signals Jan 1999 – Feb 2013; the FS14 walk-forward holds portfolios from Feb 2002 (36 months of history needed) |
 
-> **In one paragraph.** The earlier period mostly agrees with the later one, and where it disagrees it is informative. **Low risk is confirmed**: beta-neutral low beta and low volatility earn t 2.2 and 2.3 across the four markets, positive in all four and in both halves. **Momentum is consistent but weaker** (12-1: t 1.0; flat through the 2008 crash, then hit hard in the spring 2009 rebound), and in the joint regression it again adds return (t 2.2, confirming FS13c). **Tail direction is confirmed as a loser** (low skewness t -5.1). **Seasonality reverses**: it paid before 2013 (joint slope t 4.3) and failed after, the pattern of a published anomaly that faded. The **FS14 dynamic selection fails again**: +0.6% a year over owning every book (t 0.2), positive before 2007 and negative after. The strongest result is the **fixed shortlist of low beta and 12-1 momentum**, chosen from 2013–2026 results and therefore genuinely out of sample here: Sharpe 0.81, +9.1% a year over owning every book (t 2.6), positive in all four markets, with a correlation of +0.03 to the market. It does not survive the programme-wide correction over 566 trials.
+> **In one paragraph.** The earlier period mostly agrees with the later one, and where it disagrees it is informative. **Low risk is confirmed** as a beta-neutral book: low beta and low volatility earn t 2.2 and 2.3 across the four markets, positive in all four and in both halves (their raw joint-regression slopes stay insignificant in both periods, as in FS13c; see section 2). **Momentum is consistent but weaker** (12-1: t 1.0; flat through the 2008 crash, then hit hard in the spring 2009 rebound), and in the joint regression it again adds return (t 2.2, confirming FS13c). **Tail direction is confirmed as a loser** (low skewness t -5.1). **Seasonality reverses**: it paid before 2013 (joint slope t 4.3) and failed after, the pattern of a published anomaly that faded. The **FS14 dynamic selection fails again**: +0.6% a year over owning every book (t 0.2), positive before 2007 and negative after. The strongest result is the **fixed shortlist of low beta and 12-1 momentum**, chosen from 2013–2026 results and therefore genuinely out of sample here: Sharpe 0.81, +9.1% a year over owning every book (t 2.6), positive in all four markets, with a correlation of +0.03 to the market. It does not survive the programme-wide correction over 566 trials.
 
 ![Periods](../figures/fs15_periods.png)
 
@@ -61,6 +71,8 @@
 | Low skewness | +0.7 | -3.8 | 0 / 3 | reversed |
 | Small size | +1.4 | +3.4 | 3 / 3 | confirmed |
 
+
+*Joint regressions in the US, EU and UK; Denmark's 25-stock universe is too small for ten signals at once (as in FS13c), so "Markets positive" counts three markets, not four. For low beta and low volatility, "reversed" means the raw joint slope moved from slightly negative to slightly positive, significant in neither period. It does not contradict section 1: the regression measures raw return with the other signals held fixed, while section 1 measures beta-neutral, financed books, which is where low risk pays (FS13c).*
 
 12-1 momentum keeps a positive joint slope in both periods, the one price signal that does. The earlier period also rewards signals that are weak or negative after 2013: seasonality, low MAX and small size.
 
