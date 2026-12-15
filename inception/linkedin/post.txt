@@ -1,0 +1,14 @@
+INCEPTION: what happens when you mine 1,000 trading rules?
+
+With AI coding tools, anyone can test a thousand trading ideas in an afternoon. The danger is old: try enough rules and one will look brilliant by luck. White's Reality Check (2000) was built to correct for exactly that.
+
+So I did it on purpose: 1,000 rules for the US stock index, searched on 1929–1986, with the tests written down first. At first sight the winner had a Sharpe of 1.24 against 0.30 for buy-and-hold.
+
+Three questions before you trust the backtest:
+1. Was the winner just lucky?
+2. What happened after 1987?
+3. A real pattern, or a quirk of the old index?
+
+Your answer to question 1 in the comments, then check it here, with tables, code and the pre-registration: hgjerning.github.io/now-showing/inception · Not investment advice.
+
+#quant #backtesting #datascience #investing

@@ -1,0 +1,47 @@
+{
+ "_about": "A10 stress test, 23 Oct 2026. Reported, not tested: no trial, no gate.",
+ "phi0_null": {
+  "null": "phi0: each year's daily returns resampled iid within the year (keeps that year's mean and volatility, removes autocorrelation); 500 paths, seed 42; unregistered (23 Oct 2026 stress test)",
+  "obs_max": 0.9417137293527047,
+  "p": 0.001996007984031936,
+  "sim_max_p50": 0.36358323638129736,
+  "sim_max_p975": 0.6226969636903734,
+  "sim_max_max": 0.7914039714597871,
+  "share_best_is_rsi2": 0.038
+ },
+ "ar1_null_a10_3": {
+  "p": 0.002,
+  "sim_max_p50": 0.486,
+  "sim_max_p975": 0.757,
+  "sim_max_max": 0.926,
+  "share_best_is_rsi2": 0.836,
+  "source": "results_a10r/a10_3_paths_main.csv"
+ },
+ "tbill_cash_0bp_gap": 0.985,
+ "no_cost_cash0_gap": 0.942,
+ "growth_from_1987": {
+  "best": 4.57,
+  "buy_and_hold": 31.74,
+  "cagr_best": 0.039,
+  "cagr_bh": 0.091,
+  "years": 39.7
+ },
+ "data_quality": {
+  "zero_return_share_1940s": 0.053,
+  "saturday_sessions_in_file": 0,
+  "trading_days_1945": 246,
+  "index": "Yahoo ^GSPC: S&P 90 (daily) to March 1957, S&P 500 after; price index, no dividends"
+ },
+ "dividend_check_referee1": {
+  "note": "approximate decade dividend yields added (Referee 1, not saved as data)",
+  "gap_range": [
+   0.88,
+   0.93
+  ],
+  "p_10bp_range": [
+   0.13,
+   0.17
+  ],
+  "breakeven_bp": 14.7
+ }
+}
