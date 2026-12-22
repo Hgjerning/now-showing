@@ -1,0 +1,14 @@
+MONEY FOR NOTHING: does trading less pay?
+
+Every systematic strategy has a hidden cost line, and it grows every time you trade. Novy-Marx & Velikov (2016) showed that simple "trade less" rules recover much of what trading costs eat.
+
+I tested the simplest one, with the tests written down first: a 50-stock momentum book of US large caps, 2013–2026, with a buffer band that buys the top 10% and sells only below the top 30%. At first sight it cut trading in half: turnover fell from 753% to 365% a year.
+
+Three questions before you trade less:
+1. Did trading half as much pay?
+2. What happened to momentum on a clean stock list?
+3. At what cost does trading less pay in money?
+
+Your answer to question 1 in the comments, then check it here, with tables, code and the pre-registration: hgjerning.github.io/now-showing/money-for-nothing · Not investment advice.
+
+#investing #quant #portfoliomanagement #tradingcosts
