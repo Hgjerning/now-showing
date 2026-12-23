@@ -101,3 +101,11 @@ __pycache__/
 
 # 7 Dec 2026: pre-renumber poster copies stay local
 /*/figures/_*_before_*
+
+# 23 Dec 2026: The Box Office released as beta (monthly rounds). The draft with unreleased entrants
+# and the weekly page stay local.
+/box-office/_draft.html
+/box-office/weekly.html
+
+# 22 Dec 2026: local previews of landing-page changes
+/_preview_*.html
