@@ -35,6 +35,42 @@ for n, r in order.iterrows():
     T1 += (f"| {nm(n)} | {r['first']} | {pc(r.raw_ann)} ({r.raw_t:.2f}) | **{pc(r.alpha_ann)}** ({r.alpha_t:.2f}) | {r.r2:.2f} | {pc(r.alpha_h1)} | {pc(r.alpha_h2)} | "
            f"{pc(r.alpha_2012)} ({r.t_2012:.2f}) | {'**passes**' if r['pass'] else 'no robust alpha'} |\n")
 T1 += "\n*The since-2012 column is reported, not tested.*"
+
+# 23 Dec 2026: correction box (approved by Henrik 23 Dec 2026 12:09). The registered table above stays as run; the numbers
+# below are from code/rerun_corrected_2026-12-23b.py (results/corrected_2026-12-23b/), which first reproduces that table.
+BOX = """
+> **Correction, 23 December 2026.** While rebuilding these recipes for the Box Office I found two errors in how they were built. Neither was in the data or the regression; both were in the recipes.
+>
+> - **Sales growth pointed the wrong way in six recipes.** The factor file signs its sales-growth factors to buy slow growers. I added them with a plus sign, so the Zweig, Neff, Lynch, Fisher, Piotroski-type and Motley Fool recipes bought low sales growth where their authors ask for growth.
+> - **The Greenblatt recipe had no earnings yield.** I described it as "return on capital plus earnings yield", but it was built from two profitability measures. The corrected recipe is return on capital plus EBITDA over enterprise value, the nearest measure in the factor file.
+>
+> The same data, code and pass mark, with those seven recipes corrected:
+>
+> | Alpha per year (t) | Registered | Corrected | Verdict |
+> |---|---:|---:|---|
+> | Greenblatt | +2.1% (3.22) | +2.0% (2.98) | passes, unchanged |
+> | Zweig | +0.2% (0.82) | +1.5% (2.73) | no robust alpha, unchanged |
+> | Motley Fool small-cap growth | +0.6% (1.85) | +1.0% (2.38) | no robust alpha, unchanged |
+> | Piotroski-type | +0.4% (1.28) | +1.0% (1.84) | no robust alpha, unchanged |
+> | Lynch | +0.4% (0.83) | +0.9% (1.78) | no robust alpha, unchanged |
+> | Ken Fisher (price/sales) | +0.0% (0.06) | +0.7% (1.47) | no robust alpha, unchanged |
+> | Neff | +0.3% (0.54) | +0.8% (1.44) | no robust alpha, unchanged |
+>
+> | Across the sixteen | Registered | Corrected |
+> |---|---:|---:|
+> | Recipes that pass (US) | 5 | 5, the same five |
+> | Raw return significant (US) | 7 | 6 |
+> | Alpha significant, developed markets | 4 | 5 |
+> | Median R² (US) | 0.74 | 0.74 |
+>
+> **The verdict does not change: five of sixteen pass, and they are the same five.** The corrected growth recipes all look better than the registered ones, and the Zweig recipe comes close to the pass mark. The Greenblatt recipe still passes, now only just (t 2.98 against 2.955), and with the earnings-yield leg in it the six factors explain more of it (R² 0.76 against 0.60). The tables, figures and text of this article are the registered run and are left as they were.
+>
+> Three more things the same review showed. They are not errors, but a reader should know them. The **Buffett** recipe is the academic quality factor counted three times, with no measure of price: it tests quality, not Buffett. The **Patrick O'Shaughnessy** recipe uses book-to-price and the quality factor, where his book uses free cash flow and return on invested capital: it is a loose proxy. The **Piotroski-type** recipe was labelled "small growth"; Piotroski's screen is for cheap stocks.
+>
+> These recipes are factor mixes. The Box Office now runs each guru's own published rule on individual US stocks, month by month: [the Gurus league](https://hgjerning.github.io/now-showing/box-office/). Source for this box: `code/rerun_corrected_2026-12-23b.py`; recorded in the trial ledger.
+"""
+T1 += "\n" + BOX
+
 T2 = "| Recipe | " + " | ".join(LBL.values()) + " |\n|---|" + "---:|" * 6 + "\n"
 for n, r in order.iterrows():
     T2 += f"| {nm(n)} | " + " | ".join(f"{r[f'b_{k}']:+.2f}" + ("*" if abs(r[f't_{k}']) > 2 else "") for k in LBL) + " |\n"
@@ -245,6 +281,9 @@ Factor data: JKP (jkpfactors.com), Kenneth French data library, AQR data sets. D
 
 *Not investment advice.*
 """
+# 23 Dec 2026: one line at the top pointing to the correction box in section 2
+assert md.count("\n## 1. The line-up") == 1
+md = md.replace("\n## 1. The line-up", "\n> **Correction, 23 December 2026.** Seven of the sixteen recipes were built wrongly (sales growth pointed the wrong way in six; the Greenblatt recipe had no earnings yield). Corrected, the verdict is the same: five of sixteen pass, the same five. The box under the table in section 2 has the numbers.\n\n## 1. The line-up", 1)
 open(os.path.join(ROOT, "article", "usual_suspects.md"), "w").write(md)
 
 # 23 Oct 2026: click teaser (00_Planning/TEASER_STYLE_2026-10-21.md, as A04). The post asks; the article answers

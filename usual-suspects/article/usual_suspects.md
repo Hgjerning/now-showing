@@ -7,7 +7,7 @@
 *Henrik Gjerning · Rude Investment Consulting · September 2026, revised 8 October and 23 October 2026 · Project 10, article A05*
 
 <!-- interval:guess -->
-> **The teaser asked.** 1) How much of the legends' premium is left after six textbook factors, and which famous recipes turn out to be plain momentum or value? 2) Five recipes survive. Is that a lot, next to fake gurus built from random academic factors? 3) Who is the seventh suspect behind much of what the survivors keep? *Answers at the end, before the verdict.*
+> **The teaser asked.** 1) How much of the legends' premium is left after six textbook factors, and which famous recipes turn out to be plain momentum or value? 2) Five recipes survive. Is that a lot, next to fake gurus built from random academic factors? 3) Who is the seventh suspect behind most of what the survivors keep? *Answers at the end, before the verdict.*
 <!-- /interval -->
 
 *Revised after an external review (8 Oct) and a stress test with three referees (23 Oct). The pre-registered result is unchanged.*
@@ -17,6 +17,8 @@
 **Statistics box.** Headline: median raw premium 2.8%/yr → median six-factor alpha 0.5%/yr (medians of absolute values, across recipes). 16 recipes, US, monthly 1963–2025 (650–750 months each). Factors: Fama–French 5 + momentum (Kenneth French data, built independently of the JKP recipe legs; daily returns compounded to months). Newey–West t, 6 lags. Trial A05-1 (pre-registered): a recipe passes if |t(α)| > 2.955 (Bonferroni over 16, two-sided 5%) **and** α has the same sign in 1963–94 and 1995–2025. **Result: 5 of 16 pass; trial PASSED.** My pre-registered prediction (1–3 pass) was wrong. Median R² 0.74. Programme trial count: 21. Reported, not gated: fake-guru placebos (independent fakes: pass rate 48%, mean 7.7 of 16 per panel; keeping the real recipes' shared legs: mean 6.7–7.8, P(5 or fewer) = 0.20–0.33); a seventh factor (quality); developed markets 1990-11 to 2025-12 (4 of 16 with |t| > 2.955).
 
 ---
+
+> **Correction, 23 December 2026.** Seven of the sixteen recipes were built wrongly (sales growth pointed the wrong way in six; the Greenblatt recipe had no earnings yield). Corrected, the verdict is the same: five of sixteen pass, the same five. The box under the table in section 2 has the numbers.
 
 ## 1. The line-up
 
@@ -56,6 +58,36 @@ For each recipe, monthly return = α + six factor loadings + noise. The six fact
 | O'Neil CAN SLIM | 1965-05 | +3.4% (3.15) | **-0.2%** (-0.43) | 0.86 | -0.1% | +0.6% | +1.4% (1.83) | no robust alpha |
 
 *The since-2012 column is reported, not tested.*
+
+> **Correction, 23 December 2026.** While rebuilding these recipes for the Box Office I found two errors in how they were built. Neither was in the data or the regression; both were in the recipes.
+>
+> - **Sales growth pointed the wrong way in six recipes.** The factor file signs its sales-growth factors to buy slow growers. I added them with a plus sign, so the Zweig, Neff, Lynch, Fisher, Piotroski-type and Motley Fool recipes bought low sales growth where their authors ask for growth.
+> - **The Greenblatt recipe had no earnings yield.** I described it as "return on capital plus earnings yield", but it was built from two profitability measures. The corrected recipe is return on capital plus EBITDA over enterprise value, the nearest measure in the factor file.
+>
+> The same data, code and pass mark, with those seven recipes corrected:
+>
+> | Alpha per year (t) | Registered | Corrected | Verdict |
+> |---|---:|---:|---|
+> | Greenblatt | +2.1% (3.22) | +2.0% (2.98) | passes, unchanged |
+> | Zweig | +0.2% (0.82) | +1.5% (2.73) | no robust alpha, unchanged |
+> | Motley Fool small-cap growth | +0.6% (1.85) | +1.0% (2.38) | no robust alpha, unchanged |
+> | Piotroski-type | +0.4% (1.28) | +1.0% (1.84) | no robust alpha, unchanged |
+> | Lynch | +0.4% (0.83) | +0.9% (1.78) | no robust alpha, unchanged |
+> | Ken Fisher (price/sales) | +0.0% (0.06) | +0.7% (1.47) | no robust alpha, unchanged |
+> | Neff | +0.3% (0.54) | +0.8% (1.44) | no robust alpha, unchanged |
+>
+> | Across the sixteen | Registered | Corrected |
+> |---|---:|---:|
+> | Recipes that pass (US) | 5 | 5, the same five |
+> | Raw return significant (US) | 7 | 6 |
+> | Alpha significant, developed markets | 4 | 5 |
+> | Median R² (US) | 0.74 | 0.74 |
+>
+> **The verdict does not change: five of sixteen pass, and they are the same five.** The corrected growth recipes all look better than the registered ones, and the Zweig recipe comes close to the pass mark. The Greenblatt recipe still passes, now only just (t 2.98 against 2.955), and with the earnings-yield leg in it the six factors explain more of it (R² 0.76 against 0.60). The tables, figures and text of this article are the registered run and are left as they were.
+>
+> Three more things the same review showed. They are not errors, but a reader should know them. The **Buffett** recipe is the academic quality factor counted three times, with no measure of price: it tests quality, not Buffett. The **Patrick O'Shaughnessy** recipe uses book-to-price and the quality factor, where his book uses free cash flow and return on invested capital: it is a loose proxy. The **Piotroski-type** recipe was labelled "small growth"; Piotroski's screen is for cheap stocks.
+>
+> These recipes are factor mixes. The Box Office now runs each guru's own published rule on individual US stocks, month by month: [the Gurus league](https://hgjerning.github.io/now-showing/box-office/). Source for this box: `code/rerun_corrected_2026-12-23b.py`; recorded in the trial ledger.
 
 **The pre-registered trial passed: five recipes clear the bar, not the one to three I predicted.** They are the recipes with **quality, safety or cash-flow content**. The Greenblatt recipe is return on capital plus earnings yield. The Graham recipe includes the Altman Z-score and low debt. The Buffett recipe is literally quality-minus-junk. The Mohanram recipe is cash flow and R&D. The Patrick O'Shaughnessy recipe combines payout, value, momentum and QMJ.
 
@@ -205,9 +237,9 @@ Outside the US four of the five US passers (Graham, Buffett, Mohanram and P. O'S
 <!-- interval:joke -->
 > **The teaser's questions, answered.**
 >
-> 1. **How much of the legends' premium is left after six textbook factors, and which famous recipes turn out to be plain momentum or value?** Very little. The median premium of 2.8% a year shrinks to 0.5%, and 11 of 16 recipes leave no robust alpha. The O'Neil recipe is mostly momentum; the Dreman and Neff recipes are value with a profitability tilt (sections 2 and 4, Tables 1 and 3).
+> 1. **How much of the legends' premium is left after six textbook factors, and which famous recipes turn out to be plain momentum or value?** Very little. The median premium of 2.8% a year shrinks to 0.5%, and 11 of 16 recipes leave no robust alpha. The O'Neil recipe is mostly momentum; the Dreman and Neff recipes are value with a profitability tilt (section 2, Table 3).
 > 2. **Five recipes survive. Is that a lot, next to fake gurus built from random academic factors?** No. A random recipe built from published academic factors passes about half the time, 7 to 8 of 16 on average. With the real overlaps between the recipes kept, five or fewer happens in 20-33% of fake panels. The legends' recipes do no better (section 3, Table 2, Figure 4).
-> 3. **Who is the seventh suspect behind much of what the survivors keep?** Quality (quality-minus-junk). Added after the main test, it takes 69% of the Greenblatt recipe's alpha and 25-54% of the other four's; four still keep 1.3-1.6% a year. Read it as interpretation, not a test: the Buffett and P. O'Shaughnessy recipes already contain quality (section 5, Table 4).
+> 3. **Who is the seventh suspect behind most of what the survivors keep?** Quality (quality-minus-junk). Added after the main test, it takes 69% of the Greenblatt recipe's alpha and 25-54% of the other four's; four still keep 1.3-1.6% a year. Read it as interpretation, not a test: the Buffett and P. O'Shaughnessy recipes already contain quality (section 5, Table 4).
 <!-- /interval -->
 
 ## 9. Verdict
