@@ -7,7 +7,7 @@
 *Henrik Gjerning · Rude Investment Consulting · September 2026, revised 8 October and 23 October 2026 · Project 10, article A05*
 
 <!-- interval:guess -->
-> **The teaser asked.** 1) How much of the legends' premium is left after six textbook factors, and which famous recipes turn out to be plain momentum or value? 2) Five recipes survive. Is that a lot, next to fake gurus built from random academic factors? 3) Who is the seventh suspect behind most of what the survivors keep? *Answers at the end, before the verdict.*
+> **The teaser asked.** 1) How much of the legends' premium is left after six textbook factors, and which famous recipes turn out to be plain momentum or value? 2) Five recipes survive. Is that a lot, next to fake gurus built from random academic factors? 3) Who is the seventh suspect behind much of what the survivors keep? *Answers at the end, before the verdict.*
 <!-- /interval -->
 
 *Revised after an external review (8 Oct) and a stress test with three referees (23 Oct). The pre-registered result is unchanged.*
@@ -239,7 +239,7 @@ Outside the US four of the five US passers (Graham, Buffett, Mohanram and P. O'S
 >
 > 1. **How much of the legends' premium is left after six textbook factors, and which famous recipes turn out to be plain momentum or value?** Very little. The median premium of 2.8% a year shrinks to 0.5%, and 11 of 16 recipes leave no robust alpha. The O'Neil recipe is mostly momentum; the Dreman and Neff recipes are value with a profitability tilt (section 2, Table 3).
 > 2. **Five recipes survive. Is that a lot, next to fake gurus built from random academic factors?** No. A random recipe built from published academic factors passes about half the time, 7 to 8 of 16 on average. With the real overlaps between the recipes kept, five or fewer happens in 20-33% of fake panels. The legends' recipes do no better (section 3, Table 2, Figure 4).
-> 3. **Who is the seventh suspect behind most of what the survivors keep?** Quality (quality-minus-junk). Added after the main test, it takes 69% of the Greenblatt recipe's alpha and 25-54% of the other four's; four still keep 1.3-1.6% a year. Read it as interpretation, not a test: the Buffett and P. O'Shaughnessy recipes already contain quality (section 5, Table 4).
+> 3. **Who is the seventh suspect behind much of what the survivors keep?** Quality (quality-minus-junk). Added after the main test, it takes 69% of the Greenblatt recipe's alpha and 25-54% of the other four's; four still keep 1.3-1.6% a year. Read it as interpretation, not a test: the Buffett and P. O'Shaughnessy recipes already contain quality (section 5, Table 4).
 <!-- /interval -->
 
 ## 9. Verdict
