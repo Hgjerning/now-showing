@@ -70,7 +70,7 @@ def filings():
     out = pd.DataFrame({"ticker": f.ticker, "date": f.date})
     out["dbt_gr"] = (f.debt / pos(lag4("debt")) - 1).where(ok4)
     out["noa_at"] = noa / A4
-    out["nfna_gr"] = (nfa - g.apply(lambda d: (d.cashneq.fillna(0) + d.investments.fillna(0) - d.debt.fillna(0)).shift(4)).reset_index(level=0, drop=True).reindex(f.index)) / A4
+    out["nfna_gr"] = (nfa - nfa.groupby(f.ticker).shift(4)) / A4
     dq = (f.revenue - lag4("revenue")).where(ok4)
     sd = dq.groupby(f.ticker).transform(lambda s: s.rolling(8, min_periods=6).std())
     out["sale_su"] = dq / sd.where(sd > 0)

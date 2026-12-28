@@ -1,6 +1,19 @@
 # FACTSHEET FS13b · US fundamentals, stock by stock
 
-> **Correction of 5 October 2026.** The fundamental signals on this sheet were not restricted to the S&P 500 members of each month: the books could also hold companies outside the index at that time (about 66 instead of 50 names per decile). Re-run with members only, the composite results move as follows (long-only alpha t, published → corrected): Profit growth +3.42 → +1.37 (beta-neutral L/S +3.01 → +0.71); Debt issuance +2.50 → +1.22 (beta-neutral L/S +0.83 → +0.69); Profitability +0.71 → +0.18 (beta-neutral L/S +1.37 → +1.09); Value -1.69 → -1.05 (beta-neutral L/S -2.26 → -1.05); Investment -1.75 → -0.87 (beta-neutral L/S -2.83 → -1.92); Accruals +0.44 → +0.49 (beta-neutral L/S +0.52 → +0.37). **The profit growth long-only result (t 3.42) does not survive the correction (t 1.37); no composite now clears 2.** The pre-registered 1999–2012 check (T3, 'at least 15 of 20 signals keep their sign') was re-run the same way: **9 of 20 keep their sign — FAIL** (published: 15 of 20, pass at the bar); profit growth 1999–2012 t −0.75 (published +0.76). Numbers below are as published. Method: `fundamentals.mask`, `results_usmask/fund_battery.json`, `results_us1999/sens_fundmask/t3_fund.json`.
+> **Correction of 28 December 2026.** Net financial asset growth, one of the three signals in the debt issuance theme, was calculated wrongly on this sheet. It should compare a company's net financial assets with its own figure a year earlier; the code took the year-ago figure from the wrong row, usually another company's. The error has been in the code since the first version of this sheet, and it carries into the debt issuance composite. The other thirteen signals and five composites are unaffected. Re-run with only this corrected, the t-values are:
+>
+> | | Published | Published, corrected | Members only (5 October) | Members only, corrected |
+> |---|---|---|---|---|
+> | Net financial asset growth, long/short | -0.16 | -0.01 | -1.38 | -0.64 |
+> | Net financial asset growth, beta-neutral | -0.60 | -0.61 | -1.82 | -1.11 |
+> | Net financial asset growth, long-only alpha | +2.20 | +1.40 | -0.43 | +0.42 |
+> | Debt issuance composite, long/short | +1.88 | +1.65 | +1.40 | +1.37 |
+> | Debt issuance composite, beta-neutral | +0.83 | +1.20 | +0.69 | +0.82 |
+> | Debt issuance composite, long-only alpha | +2.50 | +2.06 | +1.22 | +0.58 |
+>
+> **The claim that debt issuance works on the long side no longer holds: with index members only, its long-only alpha has t 0.6.** The members-only debt issuance figures in the 5 October box are replaced by the ones here. The programme-wide result does not change: the same 4 of this sheet's 60 trials survive on the published basis. **With index members only, none of the four survives, and across all factsheets 87 of 825 trials survive instead of 92.** That drop comes from the 5 October correction, not from this error. In the tables and charts below, net financial asset growth and debt issuance show the corrected values on the published basis; everything else is as published. The 1999–2012 check has not been re-run with the corrected signal. Also corrected: the column headed "Beta-neutral Sharpe 2013–19 / 2020–26" in section 3 shows the plain long/short book, not the beta-neutral one.
+
+> **Correction of 5 October 2026.** The fundamental signals on this sheet were not restricted to the S&P 500 members of each month: the books could also hold companies outside the index at that time (about 66 instead of 50 names per decile). Re-run with members only, the composite results move as follows (long-only alpha t, published → corrected): Profit growth +3.42 → +1.37 (beta-neutral L/S +3.01 → +0.71); Debt issuance +2.50 → +1.22 (beta-neutral L/S +0.83 → +0.69) [corrected on 28 December 2026: +0.58 and +0.82]; Profitability +0.71 → +0.18 (beta-neutral L/S +1.37 → +1.09); Value -1.69 → -1.05 (beta-neutral L/S -2.26 → -1.05); Investment -1.75 → -0.87 (beta-neutral L/S -2.83 → -1.92); Accruals +0.44 → +0.49 (beta-neutral L/S +0.52 → +0.37). **The profit growth long-only result (t 3.42) does not survive the correction (t 1.37); no composite now clears 2.** The pre-registered 1999–2012 check (T3, 'at least 15 of 20 signals keep their sign') was re-run the same way: **9 of 20 keep their sign — FAIL** (published: 15 of 20, pass at the bar); profit growth 1999–2012 t −0.75 (published +0.76). Numbers below are as published. Method: `fundamentals.mask`, `results_usmask/fund_battery.json`, `results_us1999/sens_fundmask/t3_fund.json`.
 
 
 ### Do the published fundamental themes work in our own US engine?
@@ -37,7 +50,7 @@
 | Costs | 10 bp per side, size-tiered borrow fee on the short leg, financing of net long cash (USD risk-free + 0.5%) |
 | Checks | correlation with the matching JKP US factor; spanning by the price shortlist (low beta, momentum, residual momentum, 52-week high) |
 
-> **In one paragraph.** FS13 found that the published JKP factors put **debt issuance** and **profit growth** on common ground in every segment. Built stock by stock in our US universe, **profit growth** holds up: the composite earns +9.3% a year beta-neutral (t 3.0), its long-only book beats the equal-weight universe after beta (alpha t 3.4), it is positive in both the 2013–19 design and the 2020–26 holdout window, and it keeps an alpha of +9.7% (t 3.9) after the price shortlist. **Debt issuance** is weaker here: +4.1% a year long/short (t 1.9), mostly carried by the long side (long-only alpha t 2.5). **Value** (-9.8%, t -1.8) and **investment** (-8.7% beta-neutral, t -2.8) lost money in US large caps since 2013, matching JKP's "faded in the US". Our books track the published JKP US themes closely for value, profit growth and investment (correlation 0.69–0.86) and more loosely for debt issuance, profitability and accruals (0.43–0.61), where SF1's aggregated lines differ from JKP's inputs. Profit growth and investment are strongly opposed (correlation -0.65): growing firms improve their profits and also grow their assets.
+> **In one paragraph.** FS13 found that the published JKP factors put **debt issuance** and **profit growth** on common ground in every segment. Built stock by stock in our US universe, **profit growth** was the strongest theme as published: the composite earns +9.3% a year beta-neutral (t 3.0), its long-only book beats the equal-weight universe after beta (alpha t 3.4), it is positive in both the 2013–19 design and the 2020–26 holdout window, and it keeps an alpha of +9.7% (t 3.9) after the price shortlist. It does not hold with index members only: the long-only alpha falls from t 3.4 to t 1.4 (correction of 5 October 2026). **Debt issuance** is weaker here: +5.4% a year long/short (t 1.7). Its long-only alpha has t 2.1, but only 0.6 with index members only. **Value** (-9.8%, t -1.8) and **investment** (-8.7% beta-neutral, t -2.8) lost money in US large caps since 2013, matching JKP's "faded in the US". Our books track the published JKP US themes closely for value, profit growth and investment (correlation 0.69–0.86) and more loosely for debt issuance, profitability and accruals (0.43–0.55), where SF1's aggregated lines differ from JKP's inputs. Profit growth and investment are strongly opposed (correlation -0.65): growing firms improve their profits and also grow their assets.
 
 ![Signals](../figures/fs13b_signals.png)
 
@@ -69,12 +82,12 @@ Sharadar SF1, dimension ARQ: each quarterly report as first filed, with its fili
 
 ## 3. Results
 
-| Signal | L/S net / yr | Beta-neutral net / yr | Long-only alpha t | Beta-neutral Sharpe 2013–19 / 2020–26 | Cost / yr | Correlation with JKP US |
+| Signal | L/S net / yr | Beta-neutral net / yr | Long-only alpha t | Long/short Sharpe 2013–19 / 2020–26 | Cost / yr | Correlation with JKP US |
 |---|---|---|---|---|---|---|
 | Debt growth | -2.9% (t -1.2) | -3.6% (t -1.6) | +0.4 | -0.73 / -0.13 | +0.7% | 0.43 |
 | Net operating assets | +5.3% (t +1.7) | +2.3% (t +0.8) | +0.9 | +0.28 / +0.58 | +0.2% | 0.31 |
-| Net financial asset growth | -0.3% (t -0.2) | -1.1% (t -0.6) | +2.2 | -0.09 / -0.01 | +0.8% | -0.10 |
-| **Debt issuance (composite)** | +4.1% (t +1.9) | +1.7% (t +0.8) | +2.5 | +0.30 / +0.64 | +0.7% | 0.61 |
+| Net financial asset growth | -0.0% (t -0.0) | -1.2% (t -0.6) | +1.4 | -0.12 / +0.08 | +0.6% | 0.47 |
+| **Debt issuance (composite)** | +5.4% (t +1.7) | +3.5% (t +1.2) | +2.1 | +0.08 / +0.69 | +0.6% | 0.55 |
 | Sales surprise | +0.8% (t +0.1) | +5.1% (t +0.9) | +1.6 | +0.62 / -0.25 | +0.8% | 0.40 |
 | Earnings change / equity | +4.4% (t +1.7) | +6.4% (t +2.2) | +2.0 | -0.13 / +0.57 | +1.2% | 0.54 |
 | Earnings change / assets | +5.6% (t +2.0) | +7.2% (t +2.4) | +1.9 | -0.18 / +0.71 | +1.3% | 0.58 |
@@ -99,8 +112,8 @@ Sharadar SF1, dimension ARQ: each quarterly report as first filed, with its fili
 
 **Reading it.**
 
-1. **Profit growth is the one theme that works on every test.** Earnings changes scaled by assets or equity carry it; the sales surprise adds little on its own.
-2. **Debt issuance works mainly on the long side.** Firms that shrink debt and net operating assets beat the universe, but the short leg (firms raising debt) is not reliably bad in large caps, so the beta-neutral book is flat.
+1. **Profit growth is the one theme that works on every test as published, but not with index members only (long-only alpha t 1.4).** Earnings changes scaled by assets or equity carry it; the sales surprise adds little on its own.
+2. **Debt issuance is positive but not reliable.** The beta-neutral book earns +3.5% a year (t 1.2). The long-only book beats the universe on the published basis (alpha t 2.1), but not with index members only (t 0.6).
 3. **Value and investment lost** in the growth-led US market of 2013–2026. Book-to-market has the highest replication with JKP (0.82), so this is the premium, not the code.
 4. **Profitability** is positive once beta-neutral but not significant; **accruals** are positive and weak.
 5. Themes that are positive in both the design and the holdout window: Debt issuance, Profit growth, Accruals.
@@ -109,7 +122,7 @@ Sharadar SF1, dimension ARQ: each quarterly report as first filed, with its fili
 
 | Theme | JKP US Sharpe before 2013 | JKP US Sharpe 2013–25 | Our beta-neutral Sharpe 2013–26 | Correlation of our L/S with JKP |
 |---|---|---|---|---|
-| Debt issuance | +1.07 | +0.43 | +0.19 | 0.61 |
+| Debt issuance | +1.07 | +0.43 | +0.32 | 0.55 |
 | Profit growth | +0.44 | +0.34 | +0.74 | 0.74 |
 | Value | +0.29 | +0.15 | -0.65 | 0.86 |
 | Profitability | +0.29 | +0.31 | +0.39 | 0.45 |
@@ -117,13 +130,13 @@ Sharadar SF1, dimension ARQ: each quarterly report as first filed, with its fili
 | Accruals | +0.76 | +0.03 | +0.13 | 0.43 |
 
 
-Both sources agree that profit growth kept working after 2013. JKP shows investment and accruals fading in the US; in our large-cap books value and investment went further and lost money. JKP's debt issuance is stronger than ours, partly because its definitions use detailed financing lines that SF1 aggregates.
+As published, both sources agree that profit growth kept working after 2013. JKP shows investment and accruals fading in the US; in our large-cap books value and investment went further and lost money. JKP's debt issuance is stronger than ours, partly because its definitions use detailed financing lines that SF1 aggregates.
 
 ## 5. Do they add anything to the price signals?
 
 | Composite | Beta-neutral return / yr | Alpha after the price shortlist (t) | R² on the price shortlist | Closest price signals (correlation) |
 |---|---|---|---|---|
-| Debt issuance (composite) | +1.7% | +2.6% (t +1.4) | 0.33 | beta -0.49, vol252 -0.37, vol -0.29 |
+| Debt issuance (composite) | +3.5% | +4.0% (t +1.4) | 0.12 | beta -0.28, vol252 -0.25, max1 -0.24 |
 | Profit growth (composite) | +9.3% | +9.7% (t +3.9) | 0.50 | size -0.67, mom +0.65, hi52 +0.57 |
 | Value (composite) | -11.1% | -10.0% (t -2.2) | 0.31 | size +0.62, mom -0.54, lo52 -0.51 |
 | Profitability (composite) | +4.9% | +6.1% (t +1.7) | 0.37 | size -0.62, hi52 +0.51, min5 +0.48 |
@@ -133,25 +146,25 @@ Both sources agree that profit growth kept working after 2013. JKP shows investm
 
 *Regression of each beta-neutral composite on the beta-neutral low-beta, 12-1 momentum, residual momentum and 52-week-high books (FS13), Newey–West t.*
 
-Profit growth keeps most of its return after the price signals: it is related to momentum (firms with rising earnings tend to have rising prices) but not explained by it. This makes it the strongest candidate to add to the multifactor model.
+Profit growth keeps most of its return after the price signals: it is related to momentum (firms with rising earnings tend to have rising prices) but not explained by it. As published, this made it the strongest candidate to add to the multifactor model; the alpha after the price signals (t 3.9) is on the published basis.
 
 ## 6. How the themes relate
 
 |  | Debt issuance | Profit growth | Value | Profitability | Investment | Accruals |
 |---|---|---|---|---|---|---|
-| Debt issuance | +1.00 | +0.14 | -0.01 | -0.01 | +0.05 | +0.15 |
-| Profit growth | +0.14 | +1.00 | -0.55 | +0.52 | -0.65 | -0.31 |
-| Value | -0.01 | -0.55 | +1.00 | -0.52 | +0.69 | +0.19 |
-| Profitability | -0.01 | +0.52 | -0.52 | +1.00 | -0.59 | -0.46 |
-| Investment | +0.05 | -0.65 | +0.69 | -0.59 | +1.00 | +0.52 |
-| Accruals | +0.15 | -0.31 | +0.19 | -0.46 | +0.52 | +1.00 |
+| Debt issuance | +1.00 | +0.10 | +0.03 | -0.08 | +0.18 | +0.49 |
+| Profit growth | +0.10 | +1.00 | -0.55 | +0.52 | -0.65 | -0.31 |
+| Value | +0.03 | -0.55 | +1.00 | -0.52 | +0.69 | +0.19 |
+| Profitability | -0.08 | +0.52 | -0.52 | +1.00 | -0.59 | -0.46 |
+| Investment | +0.18 | -0.65 | +0.69 | -0.59 | +1.00 | +0.52 |
+| Accruals | +0.49 | -0.31 | +0.19 | -0.46 | +0.52 | +1.00 |
 
 
 *Correlation of the beta-neutral theme composites, monthly.*
 
 ## 7. What goes into the multifactor model (FS14)
 
-- **Add:** the profit-growth composite; debt issuance as a long-side tilt.
+- **Added in FS14, on the results published at the time:** the profit-growth composite; debt issuance as a long-side tilt. With index members only, neither clears t 2 any longer (see the corrections at the top).
 - **Keep as diversifiers, not as return sources:** profitability (low correlation with momentum), value (negatively correlated with profit growth and momentum, so it may pay in the next reversal but has cost money since 2013).
 - **Leave out:** investment and accruals on their own; their information is largely inside profit growth and value.
 - All of this is US only. For the other five markets, JKP factor returns remain the only fundamental source until a global fundamentals feed is added (FS00).
@@ -160,8 +173,8 @@ Profit growth keeps most of its return after the price signals: it is related to
 
 - **Financials are included**; ratios such as gross profitability and net operating assets mean little for banks and insurers. A sector filter needs industry codes (FS00 gap).
 - **US only**, S&P 500 members, equal weight; JKP is value-weighted over the whole market.
-- **Aggregated balance-sheet lines** make the debt-issuance measures approximate (JKP correlation -0.10–0.43).
-- **Multiple testing.** 20 signals × three books add 60 trials to the factsheet ledger, now 825 in all. Programme-wide, 4 of the 60 survive the Benjamini–Hochberg correction: Book-to-market (beta-neutral, financed, US), Profit growth (composite) (beta-neutral, financed, US), Profit growth (composite) (long-only alpha vs EW, US), Investment (composite) (beta-neutral, financed, US); its deflated Sharpe ratio is 0.54 on the lenient bound, below the 0.95 bar (`planning/FACTSHEET_TRIAL_LEDGER.md`).
+- **Aggregated balance-sheet lines** make the debt-issuance measures approximate (JKP correlation 0.31–0.47).
+- **Multiple testing.** 20 signals × three books add 60 trials to the factsheet ledger, now 825 in all. Programme-wide, 4 of the 60 survive the Benjamini–Hochberg correction on the published basis (none with index members only, see the corrections at the top): Book-to-market (beta-neutral, financed, US), Profit growth (composite) (beta-neutral, financed, US), Profit growth (composite) (long-only alpha vs EW, US), Investment (composite) (beta-neutral, financed, US); its deflated Sharpe ratio is 0.54 on the lenient bound, below the 0.95 bar (`planning/FACTSHEET_TRIAL_LEDGER.md`).
 
 ## 9. References
 
@@ -178,4 +191,4 @@ Profit growth keeps most of its return after the price signals: it is related to
 
 ## 10. Reproduce
 
-`code/fundamentals.py` (point-in-time signals from `us_fundamentals.csv`, licensed, not published) → `code/fund_battery.py` (engine, replication, spanning → `results/fund_battery.json`) → `code/build_fs13b.py`.
+`code/fundamentals.py` (point-in-time signals from `us_fundamentals.csv`, licensed, not published) → `code/fund_battery.py` (engine, replication, spanning → `results/fund_battery.json`) → `code/build_fs13b.py`. The corrected results are in `results/fund_battery_corrected.json`; `results/fund_battery.json` keeps the registered ones.

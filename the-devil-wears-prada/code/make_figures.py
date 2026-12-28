@@ -30,7 +30,7 @@ M = pd.read_csv(os.path.join(RES, "theme_attention_monthly.csv")); M = M[M.sourc
 M["month"] = pd.PeriodIndex(M.month, freq="M")
 R12 = (M.pivot(index="month", columns="theme", values="share").sort_index() * 100).rolling(12).mean().dropna()
 R12 = R12[R12.index <= pd.Period("2026-09", "M")]
-S = json.load(open(os.path.join(RES, "th1_summary.json")))
+S = json.load(open(os.path.join(RES, "th1_summary_corrected.json")))   # MJ from January 2018; th1_summary.json = run of record
 
 # Figure 1: NYT attention heatmap, each theme scaled to its own peak year
 P = Y[(Y.source == "nyt")].pivot(index="theme", columns="year", values="share").loc[list(NAMES)]
@@ -67,7 +67,7 @@ fig, ax = plt.subplots(figsize=(10, 6.5), dpi=160)
 ax.barh(b.index, b.values * 100, color=[ORANGE if v < 0 else BLUE for v in b.values])
 for i, (k, v) in enumerate(b.items()):
     ax.text(v * 100 + (1.5 if v >= 0 else -1.5), i, f"{v * 100:+.0f}%  (n={n[k]})", va="center", ha="left" if v >= 0 else "right", fontsize=8.5, color=INK)
-ax.axvline(0, color=INK2, lw=.8); ax.set_xlim(-90, 45); ax.grid(axis="y", visible=False)
+ax.axvline(0, color=INK2, lw=.8); ax.set_xlim(-97, 45); ax.grid(axis="y", visible=False)
 ax.set_xlabel("Return over the next 24 months minus the developed-market index, % (cumulative)")
 ax.set_title("After a HOT month: what the theme's ETFs did next (2005–2024)", loc="left", fontsize=13, fontweight="bold", color=INK)
 H1 = S["H1_hot_24m_excess"]

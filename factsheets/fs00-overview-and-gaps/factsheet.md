@@ -1,5 +1,7 @@
 # FACTSHEET FS00 · Overview and gap analysis
 
+> **Correction of 28 December 2026.** Until this correction, the table in section 4 said that US profit growth and debt issuance add alpha (FS13b). With index members only, neither holds. The debt issuance composite contained a signal, net financial asset growth, that was calculated wrongly from the first version: the code took the year-ago figure from the wrong row, usually another company's. Corrected, the composite's long-only alpha goes from t +2.50 to +2.06 on the published basis, and from +1.22 to +0.58 with index members only. Profit growth already fell from t +3.42 to +1.37 when FS13b was limited to index members on 5 October 2026; this overview was not updated then. The results outside the US (FS17) use published factor returns and are not affected. The number of trials and the programme-wide result do not change: on the registered basis the same 92 of 825 trials survive. **With index members only in FS13b, 87 survive instead of 92, and none of FS13b's four survivors is among them.** That drop comes from the 5 October correction, not from this error. The trial ledger keeps the registered values, with the corrected ones in a note.
+
 ### Twelve famous strategies, six markets, one set of rules: what we know, and what is missing
 
 *Henrik Gjerning · Rude Investment Consulting · Project 10 sidebar: strategy factsheets · data to 31 August 2026*
@@ -70,7 +72,7 @@
 | FS12 Buy at the 52-week low | 0.48 | 0.85 | 0.62 | 1.8 |
 
 
-7. **Across the whole programme, few winners survive.** The factsheet trial ledger holds 825 gated tests. Under a programme-wide Benjamini–Hochberg correction 60 positive results survive (22 also Bonferroni, |t| > 4.01) against 32 reliable losers; the best positive candidates have a deflated Sharpe ratio of 0.83 at most even on the lenient bound, below the usual 0.95 (`planning/FACTSHEET_TRIAL_LEDGER.md`).
+7. **Across the whole programme, few winners survive.** The factsheet trial ledger holds 825 gated tests. Under a programme-wide Benjamini–Hochberg correction 60 positive results survive (22 also Bonferroni, |t| > 4.01) against 32 reliable losers (57 and 30 with index members only in FS13b, see the correction at the top); the best positive candidates have a deflated Sharpe ratio of 0.83 at most even on the lenient bound, below the usual 0.95 (`planning/FACTSHEET_TRIAL_LEDGER.md`).
 
 ## 3. Gap analysis
 
@@ -161,7 +163,7 @@ Steps 1–5 of the first edition's plan are done, including the remaining cheap 
 | Step | Result | Factsheet |
 |---|---|---|
 | Signal battery across all six markets | Low beta (beta-neutral) is positive in 6 of 6 markets and 12-1 momentum in 5 of 6; no price signal survives the correction on its own | FS13 |
-| US fundamentals, stock level | Profit growth and debt issuance add alpha; value and investment do not | FS13b |
+| US fundamentals, stock level | No fundamental theme beats the universe reliably with index members only (best: profit growth, long-only alpha t 1.4); value and investment lost money | FS13b |
 | Multivariate test | Residual momentum and 52-week high are redundant next to 12-1 momentum | FS13c |
 | Pre-registered multifactor model | No selection rule beats equal weights (t 1.4) | FS14 |
 | ART history, 1999–2013 | The shortlist holds out of sample (Sharpe 0.8); selection rules fail again | FS15 |

@@ -20,3 +20,12 @@ these are description only and do not touch the trials (frozen input `v2_2026-10
 per HOT month 60% trailed the index (median 24-month excess −7.9%); without cannabis the H1 mean is +2.1%; the RISING
 shortfall is about 1.9 standard errors from zero in the unregistered direction (a lead, not a finding). Tested formation
 months: H1 Apr 2005–Aug 2024, H2 Oct 2002–Aug 2025.
+
+**Correction of 28 December 2026.** MJ was the Tierra XP Latin America Real Estate ETF (LARE) until 26 December 2017; TH-1 counted its prices as cannabis from December 2015. With MJ from January 2018, and nothing else changed (same code, seed, input and last month, August 2026; the registered run was first reproduced exactly), the values below apply. The registered values in the table above are kept. A correction, not a new trial: the count stays the same.
+
+| Trial | Registered mean, SE, p, n | Corrected mean, SE, p, n | Verdict |
+|---|---|---|---|
+| H1 (corrected values) | −4.43%, 5.46%, 0.2076, 530 | −4.54%, 5.47%, 0.2027, 526 | fail, unchanged |
+| H2 (corrected values) | −4.07%, 2.16%, 0.9800, 519 | −4.06%, 2.16%, 0.9797, 518 | fail, unchanged |
+
+First-60-month replication: mean −5.1 to −5.6 points, t −0.4 unchanged. HOT months trailing the index: 60% to 61%, median −7.9% to −8.0%. Without cannabis: +2.1%, unchanged. Benjamini–Hochberg q on 302 trials: 0.73 and 1.00, unchanged.

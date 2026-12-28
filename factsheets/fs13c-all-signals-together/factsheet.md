@@ -1,5 +1,7 @@
 # FACTSHEET FS13c · All signals together
 
+> **Correction of 28 December 2026.** One of the three signals in the US debt issuance composite, net financial asset growth, was calculated wrongly: the code took the year-ago figure from the wrong row, usually another company's. The error has been in the code since the first version of this sheet. Re-run with only this corrected, the debt issuance slope moves as follows (t-value, published → corrected): alone +2.40 → +2.15; with the ten price signals +1.98 → +1.34; with the price signals and the other fundamentals +2.16 → +1.61, or +3.9% → +2.6% a year. These regressions already used index members only, so there is no separate members-only version. **Debt issuance no longer keeps a significant return next to the other signals, and the claim that it is the fundamental that adds most is withdrawn:** it still has the highest t-value of the six, but only just (t 1.6, against 1.4 for accruals). The other US slopes and the averages across markets move by at most 0.12 in t. The momentum result and the programme-wide result do not change.
+
 ### Which signals still matter once the others are in the model?
 
 *Henrik Gjerning · Rude Investment Consulting · Project 10 sidebar: strategy factsheets · data to 31 August 2026*
@@ -31,7 +33,7 @@
 | Universe | the point-in-time universes of FS01–FS13, eligible stocks only, Feb 2013 – Aug 2026; Denmark (about 19 stocks) is too small for a joint regression and gets univariate slopes only |
 | Returns | raw next-month returns in local currency (World in USD), no costs; this measures information, not an implementable book |
 
-> **In one paragraph.** Put all signals into one regression and **12-1 momentum is the only price signal that keeps a clear marginal return**: +10.6% a year top-minus-bottom on average across the five markets with a joint regression (t 2.6), positive in 5 of 5. Its close cousins, residual momentum and near 52-week high, look useful alone but add nothing once momentum is in: they are the same bet. Low beta and low volatility have negative raw slopes: they lower risk but do not raise the return, which is why FS13 needed beta-neutral, leveraged books to make them pay. In the US, **debt issuance** keeps its return next to all price signals and the other fundamentals (t 2.2); **profit growth** does not (t -0.1 jointly, -0.0 with the price signals only), although it survived the price signals in FS13b's beta-neutral decile books. Programme-wide, 2 of the FS13c slopes survive the Benjamini–Hochberg correction: Momentum 12-1 (EU, t +3.8); Low volatility (252d) (UK, t -3.0).
+> **In one paragraph.** Put all signals into one regression and **12-1 momentum is the only price signal that keeps a clear marginal return**: +10.6% a year top-minus-bottom on average across the five markets with a joint regression (t 2.6), positive in 5 of 5. Its close cousins, residual momentum and near 52-week high, look useful alone but add nothing once momentum is in: they are the same bet. Low beta and low volatility have negative raw slopes: they lower risk but do not raise the return, which is why FS13 needed beta-neutral, leveraged books to make them pay. In the US, no fundamental keeps a significant return next to all price signals and the other fundamentals: **debt issuance** comes closest (t 1.6), and **profit growth** adds nothing (t -0.3 jointly, -0.0 with the price signals only). Programme-wide, 2 of the FS13c slopes survive the Benjamini–Hochberg correction: Momentum 12-1 (EU, t +3.8); Low volatility (252d) (UK, t -3.0).
 
 ![Fama-MacBeth](../figures/fs13c_fmb.png)
 
@@ -40,14 +42,14 @@
 | Signal | Alone: average t | Together: average t | Together: marginal return / yr, market average (t) | Markets positive | Effective markets |
 |---|---|---|---|---|---|
 | Momentum 12-1 | +1.4 | +2.2 | +10.6% (t +2.6) | 5 / 5 | 1.7 |
-| Low MAX (1 day) | +0.1 | +0.9 | +3.3% (t +1.5) | 5 / 5 | 2.3 |
+| Low MAX (1 day) | +0.1 | +0.9 | +3.4% (t +1.5) | 5 / 5 | 2.3 |
 | Small size | +0.4 | +0.3 | +0.7% (t +0.4) | 3 / 5 | 2.3 |
-| Near 52-week high | +0.7 | +0.1 | +1.1% (t +0.4) | 3 / 5 | 1.9 |
+| Near 52-week high | +0.7 | +0.1 | +1.0% (t +0.4) | 3 / 5 | 1.9 |
 | Low skewness | +0.8 | -0.0 | +0.3% (t +0.1) | 4 / 5 | 2.5 |
 | Short-term reversal | +0.2 | -0.1 | -0.1% (t -0.0) | 2 / 5 | 1.9 |
 | Residual momentum | +1.9 | -0.1 | -0.5% (t -0.2) | 2 / 5 | 2.0 |
 | Same-month seasonality | +0.3 | -0.3 | -0.7% (t -0.4) | 2 / 5 | 2.1 |
-| Low beta | -0.6 | -0.6 | -3.6% (t -0.8) | 1 / 5 | 1.4 |
+| Low beta | -0.6 | -0.6 | -3.7% (t -0.8) | 1 / 5 | 1.4 |
 | Low volatility (252d) | -0.6 | -0.7 | -3.1% (t -1.2) | 2 / 5 | 2.2 |
 
 
@@ -64,21 +66,21 @@
 
 | Composite | Alone: t | With the 10 price signals: t | With price signals and the other fundamentals: t | Marginal return / yr (joint) | Momentum t in the same regression |
 |---|---|---|---|---|---|
-| Debt issuance (fund.) | +2.4 | +2.0 | +2.2 | +3.9% | +1.9 |
-| Profit growth (fund.) | +0.1 | -0.0 | -0.1 | -0.2% | +2.1 |
+| Debt issuance (fund.) | +2.1 | +1.3 | +1.6 | +2.6% | +1.9 |
+| Profit growth (fund.) | +0.1 | -0.0 | -0.3 | -0.4% | +2.1 |
 | Value (fund.) | -0.1 | -0.2 | -0.2 | -0.6% | +1.6 |
-| Profitability (fund.) | +0.3 | +1.1 | +0.9 | +2.1% | +1.8 |
-| Investment (fund.) | +0.1 | -0.2 | -1.1 | -1.5% | +2.0 |
-| Accruals (fund.) | +1.0 | +1.3 | +1.5 | +2.7% | +2.1 |
+| Profitability (fund.) | +0.3 | +1.1 | +0.9 | +2.2% | +1.8 |
+| Investment (fund.) | +0.1 | -0.2 | -1.0 | -1.5% | +2.0 |
+| Accruals (fund.) | +1.0 | +1.3 | +1.4 | +2.5% | +2.1 |
 
 
-**Debt issuance is the fundamental that adds most**: its slope stays at t 2.2 next to every other signal, stronger than its decile long/short in FS13b (t 1.9), because the regression uses the whole cross-section rather than the two extreme deciles. **Profit growth** is weaker here than in FS13b: most of its linear information overlaps with momentum (firms whose earnings rise also see their prices rise), while its extremes (the top and bottom deciles FS13b trades) keep an edge. The two tests measure different things; FS14 will test profit growth as a decile book, where it worked. Value and investment stay negative; accruals and profitability are positive but weak.
+**No fundamental adds a significant return next to the other signals.** Debt issuance has the highest t-value (1.6, +2.6% a year), only just ahead of accruals (1.4, +2.5% a year). **Profit growth** is weaker here than in FS13b: most of its linear information overlaps with momentum (firms whose earnings rise also see their prices rise), while its extremes (the top and bottom deciles FS13b trades) kept an edge as published. The two tests measure different things; FS14 will test profit growth as a decile book, where it worked as published. Value and investment stay negative; accruals and profitability are positive but weak.
 
 ## 3. What goes into the multifactor model (FS14)
 
 - **Momentum block:** 12-1 momentum as the representative (residual momentum and the 52-week high as alternatives, never all three).
 - **Low-risk block:** low beta, but only as a beta-neutral, financed book; it is a risk reducer, not a return source in raw terms.
-- **US fundamentals:** debt issuance (strongest marginal contribution) and profit growth (decile book).
+- **US fundamentals:** debt issuance and profit growth were chosen for FS14 on the results published at the time. With the corrections, neither has significant support here or in FS13b with index members only.
 - **Out:** seasonality, reversal, tail direction, size, and the redundant momentum cousins.
 
 ## 4. Caveats
@@ -99,4 +101,4 @@
 
 ## 6. Reproduce
 
-`code/fmb.py` (regressions → `results/fmb.json`, slope series in `results/fmb.pkl`) → `code/build_fs13c.py`.
+`code/fmb.py` (regressions → `results/fmb.json`, slope series in `results/fmb.pkl`) → `code/build_fs13c.py`. The corrected results are in `results/fmb_corrected.json`; `results/fmb.json` keeps the registered ones.

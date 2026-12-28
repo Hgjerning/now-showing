@@ -166,6 +166,22 @@ The deflated Sharpe ratio (Bailey & López de Prado 2014) asks how likely the be
 
 The US fundamental signals (FS13b, the FS22 battery's US composite books) were not restricted to S&P 500 members at each month-end. Re-run members only (`results_usmask/fund_battery.json`): FS13b profit growth long-only alpha t +3.42 → **+1.37**, beta-neutral L/S +3.01 → +0.71; debt issuance LO t +2.50 → +1.22; no US composite clears 2. US99 T3 re-run the same way: 9 of 20 keep their sign (need 15) → **FAIL** (was 15 of 20, pass at the bar). The FS13b rows above are as registered; read them with this correction. Box added to the FS13b factsheet.
 
+## Correction of 27 December 2026 (net financial asset growth, US)
+
+In `fundamentals.py`, net financial asset growth (`nfna_gr`) took its year-ago figure from the wrong rows, usually another company's. The error was there from the first version. It also entered the debt issuance composite, one of whose three members it is. Fixed on 27 December 2026. The old numbers were first reproduced exactly on the October inputs; then only this factor was changed. **Corrections, not new trials: the count is unchanged and the rows above stay as registered.** t-values:
+
+| Row | Registered | Registered basis, corrected | Members only (5 Oct) | Members only, corrected |
+|---|---|---|---|---|
+| FS13b Net financial asset growth, L/S net | -0.16 | -0.01 | -1.38 | -0.64 |
+| FS13b Net financial asset growth, beta-neutral | -0.60 | -0.61 | -1.82 | -1.11 |
+| FS13b Net financial asset growth, long-only alpha | +2.20 | +1.40 | -0.43 | +0.42 |
+| FS13b Debt issuance (composite), L/S net | +1.88 | +1.65 | +1.40 | +1.37 |
+| FS13b Debt issuance (composite), beta-neutral | +0.83 | +1.20 | +0.69 | +0.82 |
+| FS13b Debt issuance (composite), long-only alpha | +2.50 | +2.06 | +1.22 | +0.58 |
+| FS13c Debt issuance (fund.), multivariate slope, US | +2.16 | +1.61 | n/a (members already) | n/a |
+
+The other 15 US slopes in FS13c's joint regression and the 10 market averages move by at most 0.12 in t; none crosses a bar. Programme-wide, with the 32 changed rows replaced: 92 of 825 still survive Benjamini-Hochberg and 28 Bonferroni, the same rows as before. With all 60 FS13b rows on the members-only basis of 5 October (this fix included), 87 survive Benjamini-Hochberg and 28 Bonferroni: none of FS13b's four survivors, and FS04 Low volatility (long-only alpha, EU) drops out as well because the bar moves. All 32 rows: `results_nfnafix_2026-12-27/corrected_ledger_rows_2026-12-27.csv`. Script: `code/nfna_fix_rerun.py`. Not rerun: FS14, FS18, FS22, the US 1999-2012 test (US99) and FS28. The live FS26 code was corrected the same day, 27 December 2026. The error affected only the US battery book there; the October and November 2026 US books were made with the old line and stand as recorded. FS27 is not affected.
+
 ## Registered after the ledger rebuild
 
 | Trial | Date added | Hypothesis | Spec | Gate | Outcome |

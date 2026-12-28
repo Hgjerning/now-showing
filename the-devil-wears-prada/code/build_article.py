@@ -12,7 +12,7 @@ from common import click_layout, make_pdfs, write_article, write_readme, write_t
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); RES = os.path.join(ROOT, "results")
 REPO = "hgjerning.github.io/now-showing/the-devil-wears-prada"; STEM = "the_devil_wears_prada"
-S = json.load(open(os.path.join(RES, "th1_summary.json"))); H1, H2, REP, BD, BT = (S["H1_hot_24m_excess"], S["H2_rising_12m_excess"],
+S = json.load(open(os.path.join(RES, "th1_summary_corrected.json"))); H1, H2, REP, BD, BT = (S["H1_hot_24m_excess"], S["H2_rising_12m_excess"],
                                                                                S["reported"], S["ben_david_first60m"], S["by_theme"])
 md = open(os.path.join(ROOT, "code", "article_template.md"), encoding="utf-8").read()
 
@@ -22,7 +22,7 @@ ny = Y[Y.source == "nyt"].pivot(index="year", columns="theme", values="share") *
 M = pd.read_csv(os.path.join(RES, "theme_attention_monthly.csv")); M = M[M.source == "nyt"]; M["month"] = pd.PeriodIndex(M.month, freq="M")
 r12 = (M.pivot(index="month", columns="theme", values="share").sort_index() * 100).rolling(12).mean().dropna()
 r12 = r12[r12.index <= pd.Period("2026-09", "M")]
-PN = pd.read_csv(os.path.join(RES, "th1_panel.csv")); H = PN[PN.hot].dropna(subset=["x24"])
+PN = pd.read_csv(os.path.join(RES, "th1_panel_corrected.csv")); H = PN[PN.hot].dropna(subset=["x24"])
 hx = sorted(v["hot_x24"] for v in BT.values() if v["hot_x24"] is not None and v["hot_months_with_24m"] >= 5)
 p = lambda v, d=1: f"{v * 100:+.{d}f}%".replace("+-", "−").replace("-", "−")
 want = {
