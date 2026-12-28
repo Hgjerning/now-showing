@@ -1,0 +1,14 @@
+THE DEVIL WEARS PRADA: do investment themes go out of fashion?
+
+Every season has its theme: gold in 1980, the environment in 1991, dotcom in 2000, crypto in 2022, AI, space and defence now. In 4.5 million newspaper articles from 1980 to 2026, the cycles are easy to see. The question is whether the money follows the fashion.
+
+I wrote two tests down before looking at a single return, on 36 theme ETFs (returns from 2002).
+
+Three questions:
+1. Which investment fashion was loudest in the early 1990s, and did it come back?
+2. When a theme is at its loudest, is that the moment to sell?
+3. Is it better to buy a theme early, while it is still rising?
+
+Your answer to question 3 in the comments, then check it here, with tables, code and the pre-registration: https://hgjerning.github.io/now-showing/the-devil-wears-prada/?utm_campaign=linkedin
+
+#investing #thematicinvesting #ETF #statistics

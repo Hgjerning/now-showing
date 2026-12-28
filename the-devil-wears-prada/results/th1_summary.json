@@ -1,0 +1,341 @@
+{
+ "H1_hot_24m_excess": {
+  "mean": -0.0443,
+  "n_obs": 530,
+  "n_months": 215,
+  "n_themes": 17,
+  "boot_se": 0.0546,
+  "p_one_sided": 0.2076
+ },
+ "H2_rising_12m_excess": {
+  "mean": -0.0407,
+  "n_obs": 519,
+  "n_months": 224,
+  "n_themes": 18,
+  "boot_se": 0.0216,
+  "p_one_sided": 0.98
+ },
+ "holm": {
+  "H1": false,
+  "H2": false
+ },
+ "reported": {
+  "hot_12m": -0.002,
+  "rising_12m": -0.0404,
+  "other_12m": 0.008,
+  "all_12m": -0.0016,
+  "n_hot_12m": 572,
+  "hot_24m": -0.0442,
+  "rising_24m": -0.0642,
+  "other_24m": 0.011,
+  "all_24m": -0.011,
+  "n_hot_24m": 530,
+  "hot_36m": -0.0622,
+  "rising_36m": -0.0918,
+  "other_36m": -0.0099,
+  "all_36m": -0.0323,
+  "n_hot_36m": 505
+ },
+ "by_theme": {
+  "ageing": {
+   "hot_months_with_24m": 6,
+   "hot_x24": 0.098,
+   "rising_x12": -0.082,
+   "all_x24": -0.06,
+   "hot_episodes": 7,
+   "first_hot": "2002-12"
+  },
+  "ai_robotics": {
+   "hot_months_with_24m": 45,
+   "hot_x24": 0.059,
+   "rising_x12": -0.064,
+   "all_x24": 0.058,
+   "hot_episodes": 16,
+   "first_hot": "2001-11"
+  },
+  "biotech_genomics": {
+   "hot_months_with_24m": 0,
+   "hot_x24": null,
+   "rising_x12": 0.007,
+   "all_x24": 0.035,
+   "hot_episodes": 0,
+   "first_hot": null
+  },
+  "cannabis": {
+   "hot_months_with_24m": 50,
+   "hot_x24": -0.673,
+   "rising_x12": -0.442,
+   "all_x24": -0.565,
+   "hot_episodes": 18,
+   "first_hot": "2001-11"
+  },
+  "climate_green": {
+   "hot_months_with_24m": 63,
+   "hot_x24": 0.202,
+   "rising_x12": -0.148,
+   "all_x24": -0.097,
+   "hot_episodes": 10,
+   "first_hot": "2001-11"
+  },
+  "crypto_blockchain": {
+   "hot_months_with_24m": 30,
+   "hot_x24": 0.193,
+   "rising_x12": -0.308,
+   "all_x24": 0.483,
+   "hot_episodes": 7,
+   "first_hot": "2001-11"
+  },
+  "cybersecurity": {
+   "hot_months_with_24m": 23,
+   "hot_x24": 0.071,
+   "rising_x12": 0.031,
+   "all_x24": 0.078,
+   "hot_episodes": 7,
+   "first_hot": "2009-07"
+  },
+  "defense": {
+   "hot_months_with_24m": 29,
+   "hot_x24": 0.121,
+   "rising_x12": 0.056,
+   "all_x24": 0.11,
+   "hot_episodes": 8,
+   "first_hot": "2001-11"
+  },
+  "dotcom_internet": {
+   "hot_months_with_24m": 1,
+   "hot_x24": 0.276,
+   "rising_x12": 0.012,
+   "all_x24": 0.111,
+   "hot_episodes": 1,
+   "first_hot": "2012-12"
+  },
+  "emerging_bric": {
+   "hot_months_with_24m": 52,
+   "hot_x24": -0.073,
+   "rising_x12": -0.108,
+   "all_x24": -0.037,
+   "hot_episodes": 10,
+   "first_hot": "2006-01"
+  },
+  "ev_batteries": {
+   "hot_months_with_24m": 53,
+   "hot_x24": 0.107,
+   "rising_x12": -0.148,
+   "all_x24": -0.032,
+   "hot_episodes": 11,
+   "first_hot": "2002-10"
+  },
+  "fintech_payments": {
+   "hot_months_with_24m": 7,
+   "hot_x24": -0.303,
+   "rising_x12": -0.08,
+   "all_x24": -0.016,
+   "hot_episodes": 10,
+   "first_hot": "2002-08"
+  },
+  "food_agtech": {
+   "hot_months_with_24m": 60,
+   "hot_x24": -0.067,
+   "rising_x12": -0.058,
+   "all_x24": -0.176,
+   "hot_episodes": 13,
+   "first_hot": "2002-05"
+  },
+  "gold": {
+   "hot_months_with_24m": 20,
+   "hot_x24": -0.438,
+   "rising_x12": 0.127,
+   "all_x24": 0.032,
+   "hot_episodes": 4,
+   "first_hot": "2002-06"
+  },
+  "metaverse_vr": {
+   "hot_months_with_24m": 10,
+   "hot_x24": 0.068,
+   "rising_x12": -0.312,
+   "all_x24": 0.108,
+   "hot_episodes": 6,
+   "first_hot": "2003-04"
+  },
+  "nuclear_uranium": {
+   "hot_months_with_24m": 14,
+   "hot_x24": 0.19,
+   "rising_x12": -0.088,
+   "all_x24": -0.129,
+   "hot_episodes": 7,
+   "first_hot": "2001-11"
+  },
+  "shale_fracking": {
+   "hot_months_with_24m": 29,
+   "hot_x24": 0.059,
+   "rising_x12": -0.085,
+   "all_x24": -0.028,
+   "hot_episodes": 3,
+   "first_hot": "2002-04"
+  },
+  "space": {
+   "hot_months_with_24m": 38,
+   "hot_x24": -0.235,
+   "rising_x12": 0.305,
+   "all_x24": -0.008,
+   "hot_episodes": 11,
+   "first_hot": "2003-09"
+  }
+ },
+ "ben_david_first60m": {
+  "n_etfs": 36,
+  "mean_excess": -0.051,
+  "median": -0.029,
+  "t": -0.4,
+  "share_negative": 0.53,
+  "per_etf": {
+   "URA": -1.448,
+   "KROP": -1.119,
+   "LIT": -1.105,
+   "TAN": -1.037,
+   "MJ": -1.012,
+   "UFO": -0.984,
+   "ICLN": -0.98,
+   "IBB": -0.531,
+   "PBW": -0.528,
+   "NLR": -0.469,
+   "VEGI": -0.466,
+   "METV": -0.445,
+   "QQQ": -0.412,
+   "BITQ": -0.354,
+   "BLOK": -0.28,
+   "BKF": -0.237,
+   "ARKX": -0.161,
+   "AGNG": -0.045,
+   "XBI": -0.013,
+   "ROBO": 0.069,
+   "ARKG": 0.098,
+   "ITA": 0.157,
+   "DRIV": 0.162,
+   "HACK": 0.2,
+   "IEO": 0.336,
+   "GDX": 0.338,
+   "AIQ": 0.357,
+   "XOP": 0.362,
+   "CIBR": 0.427,
+   "FDN": 0.525,
+   "BOTZ": 0.536,
+   "IPAY": 0.651,
+   "XAR": 0.812,
+   "FINX": 1.2,
+   "GLD": 1.364,
+   "EEM": 2.19
+  }
+ },
+ "today": {
+  "dotcom_internet": {
+   "score": -0.75,
+   "pct": 0.45,
+   "state": "-",
+   "as_of": "2026-09"
+  },
+  "biotech_genomics": {
+   "score": -0.62,
+   "pct": 0.65,
+   "state": "-",
+   "as_of": "2026-09"
+  },
+  "emerging_bric": {
+   "score": -0.61,
+   "pct": 0.3,
+   "state": "-",
+   "as_of": "2026-09"
+  },
+  "shale_fracking": {
+   "score": -0.56,
+   "pct": 0.23,
+   "state": "-",
+   "as_of": "2026-09"
+  },
+  "climate_green": {
+   "score": 0.32,
+   "pct": 0.15,
+   "state": "-",
+   "as_of": "2026-09"
+  },
+  "cybersecurity": {
+   "score": 0.13,
+   "pct": 0.28,
+   "state": "-",
+   "as_of": "2026-09"
+  },
+  "metaverse_vr": {
+   "score": -0.56,
+   "pct": 0.15,
+   "state": "-",
+   "as_of": "2026-09"
+  },
+  "cannabis": {
+   "score": 0.52,
+   "pct": 0.41,
+   "state": "-",
+   "as_of": "2026-09"
+  },
+  "fintech_payments": {
+   "score": 0.13,
+   "pct": 0.21,
+   "state": "-",
+   "as_of": "2026-09"
+  },
+  "food_agtech": {
+   "score": 0.85,
+   "pct": 0.37,
+   "state": "-",
+   "as_of": "2026-09"
+  },
+  "crypto_blockchain": {
+   "score": 0.76,
+   "pct": 0.48,
+   "state": "-",
+   "as_of": "2026-09"
+  },
+  "ev_batteries": {
+   "score": 1.11,
+   "pct": 0.32,
+   "state": "-",
+   "as_of": "2026-09"
+  },
+  "nuclear_uranium": {
+   "score": -0.03,
+   "pct": 0.37,
+   "state": "-",
+   "as_of": "2026-09"
+  },
+  "gold": {
+   "score": 0.95,
+   "pct": 0.87,
+   "state": "-",
+   "as_of": "2026-09"
+  },
+  "space": {
+   "score": 5.03,
+   "pct": 0.99,
+   "state": "HOT",
+   "as_of": "2026-09"
+  },
+  "defense": {
+   "score": 2.04,
+   "pct": 0.94,
+   "state": "HOT",
+   "as_of": "2026-09"
+  },
+  "ai_robotics": {
+   "score": 4.27,
+   "pct": 0.98,
+   "state": "HOT",
+   "as_of": "2026-09"
+  },
+  "ageing": {
+   "score": -0.86,
+   "pct": 0.32,
+   "state": "-",
+   "as_of": "2026-09"
+  }
+ },
+ "harness_notes": "(disclosed, not in the prereg text):\n - attention z uses the 12-month average share; expanding mean/std from the source's first 12-month average; >= 36 values.\n - HOT percentile = share of the theme's own past scores (inclusive) at or below today's score >= 0.8.\n - forward excess over h months = compounded theme return minus compounded benchmark return over months t+1..t+h;\n   an observation needs a theme return in every one of those months.\n - cost: 10 bp per side = 0.001 deducted from a HOT (RISING) observation when the status changed at t versus t-1.\n - circular block bootstrap of formation months (block 24 for H1, 12 for H2), seed 20261027."
+}
