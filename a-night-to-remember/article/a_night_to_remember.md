@@ -58,9 +58,11 @@ Everything in this table was written down, signed and dated before 20 November. 
 | 25 Sep | Titanic: is it expensive? (reported, not gated) | Yes: not 2000-expensive on earnings, as expensive on free cash flow | Unchanged |
 | 14 Oct | Raise the Titanic: do the most similar past markets forecast the next 12 months? (21 trials, monthly data) | 3 passed their gate, none beat a simple average as a forecast. For US large caps the analog forecast was worse than the historical average | No signal |
 | 22 Oct | Last Man Standing: does a 200-day moving-average alarm come before half the fall? (15 earlier crashes) | In 6 of 15, against 30% by chance; not distinguishable | No signal |
-| 27 Oct | The Devil Wears Prada: do themes lose after they are in fashion, and gain while attention is rising? (18 themes, 36 funds) | Neither. Loud themes: 4.5% behind over 24 months, p 0.20. Rising themes: 4.1% behind over 12 months, the opposite of the hypothesis | No sell signal |
+| 27 Oct | The Devil Wears Prada: do themes lose after they are in fashion, and gain while attention is rising? (18 themes, 36 funds) | Neither. Loud themes: 4.5% behind over 24 months, p 0.20 (0.33 corrected). Rising themes: 4.1% behind over 12 months, the opposite of the hypothesis | No sell signal |
 
 *Corrected 28 December 2026: the Devil Wears Prada row said 4.4% and p 0.21; one fund's prices from before it became a cannabis fund were removed, and the finding is unchanged.*
+
+*Corrected 29 December 2026: the Devil Wears Prada row gave p 0.20; allowing for overlapping return windows it is about 0.33, and the finding is unchanged.*
 
 So the answer to "did my tests see it coming" is no. Two other records are open. No. 2 Groundhog Day registered a forecast for the S&P 500 from 3 November 2026 to 16 March 2027: +4.72%, with an 80% range of −8.93% to +18.20%. On 20 November the index stood 8.7% below the 3 November close, at the bottom of that range. It is not re-forecast here. No. 3 The Magnificent Seven showed the top ten stocks rising from 21% to 39% of the index and found no evidence that concentration bites. That verdict is unchanged, and less comfortable.
 
