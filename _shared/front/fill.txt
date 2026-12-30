@@ -1,0 +1,14 @@
+<script>function nsFill(){
+var t=new Date().toISOString().slice(0,10),D=function(c,w){return new Date(c.iso+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:w||'long',day:'numeric',month:w||'long',timeZone:'UTC'}).replace(',','')},
+s=CARDS.slice().sort(function(a,b){return a.iso<b.iso?-1:1}),out=s.filter(function(c){return c.iso<=t}),soon=s.filter(function(c){return c.iso>t}),c=out[out.length-1],n=soon[0],U=window.NSB||'',
+E=function(x){return String(x).replace(/[&<>"]/g,function(k){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[k]})},S=function(k,v,h){document.querySelectorAll('[data-x='+k+']').forEach(function(e){if(h)e.innerHTML=v;else e.textContent=v})};
+document.querySelectorAll('[data-x=now-link]').forEach(function(e){e.href=U+c.slug+'/'});
+S('now-lab','This week, No. '+c.no);S('now-title',c.title);S('now-q',c.q);S('next-lab','Next, '+D(n));S('next-title',n.title);S('next-q',n.q);
+S('fact','<b>'+out.length+'</b> shown so far, <b>'+soon.length+'</b> on the way. A new one every Tuesday at 08:00 CET.',1);
+S('rows','<a class="row now" href="'+U+c.slug+'/"><b>This week<br>No. '+c.no+'</b><span class="ti">'+E(c.title)+'</span><span>'+E(c.q)+'<br><span class="go">Read it, 10 minutes</span></span></a>'+soon.slice(0,3).map(function(x){return'<div class="row"><b>'+D(x,'short')+'</b><span class="ti">'+E(x.title)+'</span><span>'+E(x.q)+'</span></div>'}).join(''),1);
+S('soon3',soon.slice(0,3).map(function(x){return'<div><b>'+D(x)+'</b><p class="ti">'+E(x.title)+'</p><p>'+E(x.q)+'</p></div>'}).join(''),1);
+var G=function(k,l,x){return'<div class="'+k+'"><b>'+l+'</b><p class="ti">'+E(x.title)+'</p><p>'+E(x.q)+'</p></div>'};
+S('frames',G('f0','Last week, No. '+out[out.length-2].no,out[out.length-2])+'<a class="f1" href="'+U+c.slug+'/"><b>This week, No. '+c.no+'</b><p class="ti">'+E(c.title)+'</p><p>'+E(c.q)+'</p><span class="go">Read it, 10 minutes</span></a>'+G('f2','Next, '+D(n,'short'),n)+G('f3',D(soon[1],'short'),soon[1]),1);
+S('no',c.no);S('date',D(c,'short'));S('latest','No. '+c.no+' '+c.title+': '+c.q);S('count',CARDS.filter(function(x){return !x.sequel&&!x.described}).length+' theses on trial, '+CARDS.length+' premieres')}
+addEventListener('DOMContentLoaded',nsFill);
+addEventListener('click',function(e){try{var a=e.target.closest('#front a'),h=a&&a.getAttribute('href')||'',k=!a?'':a.dataset.x=='now-link'||a.matches('.row,.f1')?'film':/map\/index/.test(h)?'game':/box-office/.test(h)?'chart':h=='#wall'?'wall':'';if(k)goatcounter.count({path:'door-'+k,event:true})}catch(x){}});</script>

@@ -1,51 +1,37 @@
 # -*- coding: utf-8 -*-
-"""Front-page banner into the cinema, the games and the tree (28 Nov 2026). Idempotent: the block between the markers
-is replaced each run, so the landing-page builders can rewrite index.html freely. Run before each push (push_site.ps1 does).
-Inserted right after </header> of now-showing/index.html."""
-import os, sys, time
+"""Top of the front page (30 Dec 2026: nine designs, 0 = the top used until then, 1 to 8 = new ones). Idempotent.
+Reads the number in _shared/front/design.txt and puts _shared/front/<number>.js into now-showing/index.html right after
+<body>, between the markers. To change it: double-click choose_front_page.bat in Project10_Articles. Runs before each push.
+This week's and next week's film are filled in by the page itself from CARDS. Earlier version (four doors only):
+_backups_2026-12-30w_front_designs/add_banner.py."""
+import json, os, re, sys, time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-A, Z = "<!--map-banner-->", "<!--/map-banner-->"
-# 23 Dec 2026: the single game banner is replaced by the four doors (game, chart, film, Director's Cut).
-# Earlier banner: _add_banner_2026-12-23_before_four_doors.py.bak
-BLOCK = (A + r'''<section aria-label="Choose your poison" style="max-width:1100px;margin:4px auto 26px;padding:0 16px">
-<div style="text-align:center;margin:0 0 14px"><div class="kicker">Choose your poison</div>
-<p style="margin:8px auto 0;max-width:680px;color:var(--dim)">Four ways in, one logic: <span style="color:var(--ink)">test</span>, <span style="color:var(--ink)">score</span>, <span style="color:var(--ink)">meaning</span>. Or just play.</p></div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px">
-<a href="map/index.html?utm_campaign=frontpage" onclick="try{goatcounter.count({path:'door-game',event:true})}catch(e){}" style="display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:6px;padding:20px 20px">
-<span class="kicker">60 seconds &middot; the game</span>
-<span style="font-size:28px;line-height:1.1">Do You Know the Market?</span>
-<span style="font:15px/1.45 system-ui,sans-serif;color:var(--ink)">Two quick games, every test on one tree, and the calendar of what premieres next.</span>
-<span style="font:14px/1.45 system-ui,sans-serif;color:var(--dim)">No sign-up.</span>
-<span style="margin-top:auto;padding-top:8px;font:600 13px system-ui,sans-serif;color:var(--gold)">Any time &middot; enter the cinema &rarr;</span></a>
-<a href="box-office/index.html" onclick="try{goatcounter.count({path:'door-chart',event:true})}catch(e){}" style="display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:6px;padding:20px 20px">
-<span class="kicker">2 minutes &middot; the chart</span>
-<span style="font-size:28px;line-height:1.1">The Box Office</span>
-<span style="font:15px/1.45 system-ui,sans-serif;color:var(--ink)">Which signals are ahead this season, and whether the leader has beaten luck.</span>
-<span style="font:14px/1.45 system-ui,sans-serif;color:var(--dim)">19 signals, six markets, one league table.</span>
-<span style="margin-top:auto;padding-top:8px;font:600 13px system-ui,sans-serif;color:var(--gold)">Every Friday &middot; see the chart &rarr;</span></a>
-<a id="door-film" href="money-for-nothing/index.html" onclick="try{goatcounter.count({path:'door-film',event:true})}catch(e){}" style="display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:6px;padding:20px 20px">
-<span class="kicker">10 minutes &middot; the film</span>
-<span style="font-size:28px;line-height:1.1">Now Showing</span>
-<span style="font:15px/1.45 system-ui,sans-serif;color:var(--ink)">One investment idea on trial. The rules are written down first, then the data are opened.</span>
-<span style="font:14px/1.45 system-ui,sans-serif;color:var(--dim)">Latest: <span id="door-film-latest" style="color:var(--ink)">No. 12 Money for Nothing</span></span>
-<span style="margin-top:auto;padding-top:8px;font:600 13px system-ui,sans-serif;color:var(--gold)">Every Tuesday &middot; watch the latest &rarr;</span></a>
-<div style="display:flex;flex-direction:column;gap:8px;background:repeating-linear-gradient(135deg,#161411 0 12px,#1b1915 12px 24px);border:1px dashed var(--line);border-top:3px solid var(--line);border-radius:6px;padding:20px 20px">
-<span class="kicker">An evening &middot; the retrospective</span>
-<span style="font-size:28px;line-height:1.1">Director&rsquo;s Cut</span>
-<span style="font:15px/1.45 system-ui,sans-serif;color:var(--ink)">What a whole run of films and charts adds up to, failures included.</span>
-<span style="font:14px/1.45 system-ui,sans-serif;color:var(--dim)">Once a quarter.</span>
-<span style="margin-top:auto;padding-top:8px;font:600 13px system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)">Coming to a theater near you</span></div>
-</div></section>
-<script>addEventListener('DOMContentLoaded',function(){try{var t=new Date().toISOString().slice(0,10),c=CARDS.filter(function(x){return x.iso<=t&&x.slug}).sort(function(a,b){return a.iso<b.iso?1:-1})[0];if(c){document.getElementById('door-film').href=c.slug+'/index.html';document.getElementById('door-film-latest').textContent='No. '+c.no+' '+c.title+': '+c.q}}catch(e){}});</script>''' + Z)
+FRONT = os.path.join(ROOT, "_shared", "front")
+A, Z = "<!--front-top-->", "<!--/front-top-->"
+# The private button: opening the page once with ?designs turns it on for that device, ?designs=off turns it off.
+LOADER = ("<script>try{(function(){var q=location.search,L=localStorage;if(/[?&]designs=off/.test(q)){L.removeItem('nsd');L.removeItem('nsdn')}"
+          "else if(/[?&]designs/.test(q))L.setItem('nsd','1');if(L.getItem('nsd'))addEventListener('DOMContentLoaded',function(){"
+          "var s=document.createElement('script');s.src='_shared/front/switch.js';document.head.appendChild(s)})})()}catch(e){}</script>")
+
+def rd(p): return open(p, encoding="utf-8").read()
 
 def main():
-    p = os.path.join(ROOT, "index.html"); s = open(p, encoding="utf-8").read()
-    if A in s: s = s[:s.index(A)] + s[s.index(Z) + len(Z):]
-    i = s.find("</header>")
-    if i < 0: print("no </header> in index.html, nothing done"); return 1
-    i += len("</header>"); s = s[:i] + "\n" + BLOCK + "\n" + s[i:].lstrip("\n")   # 1 Dec 2026: no blank line added per run
+    try: k = int(rd(os.path.join(FRONT, "design.txt")).strip())
+    except (OSError, ValueError): k = 0
+    if not os.path.isfile(os.path.join(FRONT, f"{k}.js")): k = 0
+    js = rd(os.path.join(FRONT, f"{k}.js")); html = json.loads(js[js.index(",") + 1:js.rindex(")")])
+    block = f'{A}<div id="front" data-live="{k}">{html}</div>{rd(os.path.join(FRONT, "fill.txt")).strip()}{LOADER}{Z}'
+    p = os.path.join(ROOT, "index.html"); s = rd(p)
+    if A in s: s = s[:s.index(A)] + s[s.index(Z) + len(Z):].lstrip("\n")
+    s = re.sub(r"<header>.*?</header>\n?", "", s, flags=re.S)
+    s = re.sub(r"<!--map-banner-->.*?<!--/map-banner-->\n?", "", s, flags=re.S)
+    s = re.sub(r'document\.getElementById\("count"\)\.textContent = .*?;\n', "", s)
+    i = s.find("<body>")
+    if i < 0: print("no <body> in index.html, nothing done"); return 1
+    i += len("<body>"); s = s[:i] + "\n" + block + "\n" + s[i:].lstrip("\n")
     open(p, "w", encoding="utf-8").write(s)
-    print(time.strftime("%H:%M:%S"), "front page: four doors in place")
+    print(time.strftime("%H:%M:%S"), f"front page: design {k} in place")
+    return 0
 
 if __name__ == "__main__":
     sys.exit(main())
