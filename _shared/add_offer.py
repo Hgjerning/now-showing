@@ -4,6 +4,8 @@
 Run before each push, after add_analytics.py:  python _shared/add_offer.py
 Idempotent: an existing block (between the markers) is replaced, so a new PRICE in
 offer_config.py reaches every page. Only factsheets/<slug>/index.html pages get it.
+31 Dec 2026: the fs pages also get a small "All factsheets" link to the list, at the top, screen only (not in print).
+It is added here, before each push, so it survives when sync_now_showing.py or publish_3oct_prepare.py copy a page over.
 """
 import os, sys, time, html
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -40,6 +42,10 @@ try{navigator.clipboard.writeText(t).then(go,function(){prompt('Copy this text:'
 <small>{e(C.SMALL)} No payment is taken here.</small></div>""" + js + Z)
 
 
+BACK = ('<!-- allfs --><style>@media print{#allfs{display:none}}</style><a id="allfs" href="../" style="display:inline-flex;align-items:center;'
+        'min-height:40px;font:600 15px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:var(--accent,#2a78d6)">All factsheets</a><!-- /allfs -->')
+
+
 def main():
     t0 = time.time(); n = 0
     print(time.strftime("%H:%M:%S"), "offer price:", C.PRICE)
@@ -51,6 +57,8 @@ def main():
         s = open(p, encoding="utf-8").read()
         if A in s:
             s = s[:s.index(A)] + s[s.index(Z) + len(Z):]
+        if slug.startswith("fs") and "<!-- allfs -->" not in s:
+            s = s.replace("<body>", "<body>" + BACK, 1)
         i = s.lower().rfind("</body>")
         if i < 0:
             print("  no </body>, skipped:", slug); continue
